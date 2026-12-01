@@ -1,0 +1,4 @@
+proved component Mellin recurrence 145 9
+leading 49421352960000*(n + 143)*(n + 144)*(n + 145)**2*(n + 146)*(n + 147)*(n + 148)*(n + 151)*(n + 152)
+trailing 12036508478717478138910693620516155523787307155109484054290009007872671344144*n**3*(n - 3)*(n - 1)*(n + 1)**2*(n + 2)*(n + 3)
+PASS every frozen recurrence coefficient agrees with exact regeneration.

@@ -1,0 +1,3 @@
+PASS exact supplied Ore multiplication certificate 0.748
+PASS Mellin conversion; leading coefficient positive for every n>=1 0.923
+ALL OPTIMIZED COMPONENT CHECKS PASS; recurrence order 5 degree 24

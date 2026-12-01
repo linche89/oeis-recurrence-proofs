@@ -1,0 +1,19 @@
+{
+  "common_factors": [
+    {
+      "labels": ["22", "211"],
+      "file": "../combinatorics10/common_22_211_order4.json",
+      "verification": "../combinatorics10/common_22_211_verification.json"
+    },
+    {
+      "labels": ["211", "31"],
+      "file": "common_211_31_order4.json",
+      "verification": "common_211_31_verification.json"
+    },
+    {
+      "labels": ["211", "1111"],
+      "coefficients": [[3], [1]]
+    }
+  ],
+  "elementary_modes": []
+}

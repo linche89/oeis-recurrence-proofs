@@ -1,0 +1,99 @@
+{
+  "status": "all exact integer polynomial remainder checks passed",
+  "method": "common-denominator companion propagation over Z[n], independent of discovery",
+  "factor_order": 4,
+  "factor_degree": 12,
+  "factor_coefficients": [
+    [
+      -67498474500,
+      -167314567545,
+      -143272842282,
+      -69595372017,
+      -56539504764,
+      -45780142464,
+      -16353711648,
+      79954128,
+      1863570240,
+      613073664,
+      93381120,
+      7133184,
+      221184
+    ],
+    [
+      -181483092000,
+      -860305791150,
+      -1387988907120,
+      -927566628390,
+      -170686644984,
+      62969528736,
+      -8472931776,
+      -39861074592,
+      -20032624512,
+      -4838317056,
+      -642345984,
+      -45232128,
+      -1327104
+    ],
+    [
+      72810527400,
+      371775002040,
+      803690350020,
+      763964614656,
+      261720083088,
+      -22361142816,
+      -6646954752,
+      27619747200,
+      17249317632,
+      4628952576,
+      657119232,
+      48513024,
+      1474560
+    ],
+    [
+      -1519106400,
+      -23290062210,
+      -117617554512,
+      -162613340746,
+      -72114618056,
+      2510603616,
+      4120510400,
+      -5228514912,
+      -3913237632,
+      -1115595776,
+      -163345408,
+      -12275712,
+      -376832
+    ],
+    [
+      -28779300,
+      383809905,
+      3082720806,
+      4533011425,
+      1977942956,
+      -119314272,
+      -119242976,
+      149326512,
+      106763712,
+      29165312,
+      4072960,
+      288768,
+      8192
+    ]
+  ],
+  "inclusions": [
+    {
+      "component": "22",
+      "file": "spectral22/orbit22_recurrence_order12.json",
+      "sha256": "330ca1845d5d51f5f261f36d6100fccded06dcea44beaeab012e533b7931cbae",
+      "exact_check": "PASS exact common-factor inclusion: L order=12, G order=4, integer coefficient remainders all zero; maxdeg=150, maxbits=642"
+    },
+    {
+      "component": "211",
+      "file": "combinatorics10/orbit211_recurrence_order145.json",
+      "sha256": "83855a83dae79a7ecd67c5b26fdb6f11ece7699a0e1d7874a387d2e720092a37",
+      "exact_check": "PASS exact common-factor inclusion: L order=145, G order=4, integer coefficient remainders all zero; maxdeg=1701, maxbits=12592"
+    }
+  ],
+  "leading_positive_for_n_at_least": 1,
+  "seconds": 9.315431833267212
+}

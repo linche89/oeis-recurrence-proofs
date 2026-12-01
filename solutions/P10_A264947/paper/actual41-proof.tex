@@ -1,0 +1,149 @@
+\section{An explicit scalar recurrence of order 41}\label{sec:actual41}
+
+\begin{theorem}\label{thm:actual41}
+Write the signed hexadecimal integer in row \(j\), column \(k\) of
+\url{certificates/actual41_primitive.json.gz} as \(c_{j,k}\), numbering
+both from zero. Put \(p_j(n)=\sum_{k=0}^{844}c_{j,k}n^k\). Then
+\[
+                \sum_{j=0}^{41}p_j(n)a(n+j)=0\qquad(n\ge1).
+\]
+The operator \(P=\sum_jp_j S^j\) is primitive, has degree \(844\), and
+has \(35486\) nonzero integer coefficients. The largest absolute
+coefficient has \(5101\) bits. The leading coefficient \(p_{41}\) has
+no nonnegative integer root. Thus \(a(1),\ldots,a(41)\) and the archive
+determine every subsequent count.
+\end{theorem}
+
+\subsection{A certificate using the first 52 counts}
+
+We use right division in the Ore ring \(\Q(n)[S]\). All the coefficient
+tables and divisions below are over characteristic zero. The few ranks
+bounded from below by one modular minor are indicated explicitly.
+
+For types \(31,211\) impose the original recurrence and the first Euler
+prolongation of Section~\ref{sec:periodorder} on the same component. For
+type \(211\) also use the following prolongation. Write \(A\) for its
+polynomial Euler operator and \(h=t+1/3\). At each successive Euler
+order, form \(\theta\) times the last row. When the new row at \(t=-1/3\)
+is a linear combination of the preceding rows at that point, subtract
+the corresponding constant combination and divide the result by \(h\).
+The numbers of successive exact divisions at the first five stages are
+\(0,0,0,0,3\). The fifth row gives a shift operator of order \(144\)
+and degree \(14\). It is the Mellin transform of a rational differential
+left multiple of \(A\), so it annihilates the actual period on the common
+admissible torus. The same argument applies to the first prolongations.
+
+The archive gives integral operators \(G_{31},G_{211},L,K\).
+Their bidegrees (shift order, coefficient degree) are respectively
+\[
+                    (20,249),\quad (20,146),\quad (28,285),\quad (20,162).
+\]
+Each \(G_\sigma\) divides all the specified shift operators for its
+type on the right. It generates their left ideal over \(\Q(n)\).
+Indeed in the original fundamental frames the additional equations have
+rank at least \(233\) on \(253\) state coordinates for \(31\) and at least
+\(125\) on \(145\) for \(211\). The verifier obtains these lower bounds
+at regular specializations by modular elimination. Thus the common
+right divisor in either block has order at most \(20\), as imposing a
+right factor of order \(s\) preserves its \(s\)-dimensional generic
+solution space. Equality follows from the exact divisions by \(G_\sigma\).
+The Ore Bezout identity now implies \(G_\sigma a^{(\sigma)}=0\) on a
+tail. Polynomial representatives of such identities hold at every
+\(n\ge4\) by the original regular-state argument of
+Section~\ref{sec:nosmall}.
+
+Write \(s=a^{(22)}+a^{(211)}\). The remaining exact right-factor
+identities verified by the certificate are
+\[
+\begin{array}{c|l}
+ \text{dividend}&\text{right factors}\\ \hline
+ P & L_4,\ G_{31},\ S+3,\ K\\
+ L & L_{22},\ G_{211},\ K .
+\end{array}
+\]
+It follows that \(Ls=0\) and \(Pa=Ps\) on \(n\ge4\). In particular
+the assertion \(Ps=0\) concerns the sum with its specified initial
+values. The leading coefficients of \(K\) and \(L\) and the trailing
+coefficient of \(L\) are nonzero at every integer \(n\ge4\). Each
+test checks the integers \(4,\ldots,99\) and then strict common sign
+of all coefficients after the translation \(n\mapsto n+100\).
+
+Start the \(28\)-dimensional fundamental frame for \(L\) at \(n=4\).
+Map an initial state \(u\) to \(((Pu)(4),\ldots,(Pu)(11))\), using the
+solution of \(L\) through that state. The determinant of the first
+eight columns of this eight-row matrix is \(247991842\) modulo
+\(998244353\). Every division used here is by a unit at this prime.
+The map therefore has rank eight over \(\Q\). The \(20\)-dimensional
+space obtained by solving \(K\) lies in its kernel, since \(K\)
+right-divides both operators. To see the inclusion at all integer
+indices, right division of the polynomial operators by \(K\) requires
+only shifted leading coefficients of \(K\) as denominators. They are
+nonzero on this ray. The two spaces have the same dimension, so
+membership in this kernel implies \(Pu=0\) throughout the ray.
+
+Direct integer substitution of the counting values through \(a(52)\)
+gives \(Pa=0\) at \(n=1,\ldots,11\). Thus the actual initial state of
+\(s\) belongs to that kernel; its solution of \(L\) is unique on the
+ray. This proves the recurrence for every positive index. The
+coefficient table has numerical content one; its coefficient
+polynomials also have constant gcd, as can be verified after reduction
+at a prime preserving both endpoint degrees. To check the root claim
+for \(p_{41}\), the verifier tests the integers \(0,\ldots,4999\)
+and all coefficients of \(p_{41}(n+5000)\) are strictly positive.
+
+The archive hash and file format are recorded in the repository.
+The scripts \url{verify_compact_generator.py}, \url{verify_actual_pair.py}
+and \url{verify_actual41_initial_state.py} in \url{work/p10_explicit/}
+implement the integral divisions and the initial-state check.
+The independently counted input values are in
+\url{certificates/independent_a264947_n1_80_exact.txt}.
+
+\input{actual41-window}
+
+\subsection{An order-only lower bound}
+
+Every eventual recurrence for \(a\) has order at least \(30\), without a
+bound on its coefficient degrees. Here we use the full diagonal of the
+product of the four one-row generating functions in Section~\ref{sec:spectral},
+with separate length variables for the four rows and a common set of
+four colour variables. For \(n>0\) its diagonal entry at \(n\) is
+\(24a(n)\) by~\eqref{eq:free}. Write this rational function as \(R/Q\).
+Both polynomials have degree at most four in each variable. Every monomial
+has equal total degrees in the length and colour variables.
+
+Work over \(\mathbb F_7\). For a digit \(d=0,\ldots,6\), let \(C_d\)
+extract the coefficients at exponent vectors \(7\alpha+d{\bf1}\),
+assigning them to \(\alpha\). Then
+\(C_d(V/Q)=C_d(VQ^6)/Q\) by Frobenius. The possible numerators retain
+the individual degree bounds, equality of the two total degrees, and
+symmetry in the four lengths and, separately, the four colours. There
+are \(390\) orbits of the admissible monomials, counted by pairs of
+nondecreasing quadruples in \(\{0,\ldots,4\}\) of equal weight.
+The verifier builds the seven integer-residue transition matrices on
+these orbits, reads base-seven digits from least to most significant,
+and obtains
+\[
+ \det[\,24a(7^{394}t-13+j)\,]_{1\le t\le30,\ 0\le j<30}
+                      =4\pmod 7 .
+\]
+The script \url{verify_cartier_order.py} also checks the first 80
+positive counts against the independent integer table.
+
+For \(m\ge4\), the low four digits of \(7^m t-13+j\) are fixed by
+\(j\). The next \(m-4\) digits are all zero when \(j\ge13\), and all
+six otherwise; the high digits encode \(t\) and \(t-1\), respectively.
+On a space of dimension 390 over a finite field the image of a matrix
+stabilizes by its 390th power. Its action on that image is periodic.
+Applying this to \(C_0,C_6\) and taking a common period shows that the
+same invertible matrix recurs for arbitrarily large \(m\).
+
+Suppose an eventual recurrence of order at most 29 exists. Clear
+denominators, divide out the polynomial gcd, and pad the resulting
+integer coefficient vector \(v(n)\) to length 30. We have
+\(v(-13)\ne0\). If \(e\) is the least 7-adic valuation among its
+nonzero entries, then for \(m>e\) the vector
+\(7^{-e}v(7^m t-13)\) reduces modulo 7 to the same nonzero vector
+for every \(t\). Taking a sufficiently large recurring \(m\) puts
+this vector in the kernel of the displayed matrix, a contradiction.
+Together with Theorem~\ref{thm:actual41} this gives
+\(30\le\operatorname{ord}M_a\le41\).

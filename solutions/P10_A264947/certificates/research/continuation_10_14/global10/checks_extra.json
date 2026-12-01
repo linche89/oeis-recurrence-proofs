@@ -1,0 +1,83 @@
+{
+  "checks": [
+    {
+      "id": "global_scalar_structure",
+      "category": "identity",
+      "description": "Global cleared-state construction, exact kernel/rank certificates, and exact small expansions of the squarefree-characteristic formula; full416-state expansion is not executed",
+      "command": [
+        "{python}",
+        "research/continuation_10_14/global10/verify_global.py",
+        "research/continuation_10_14/global10/recurrence_spec.json"
+      ],
+      "requires": [
+        "research/continuation_10_14/global10/verify_global.py",
+        "research/continuation_10_14/global10/combine.py",
+        "research/continuation_10_14/global10/symbolic_coefficients.py",
+        "research/continuation_10_14/global10/kernel_certificate.py",
+        "research/continuation_10_14/global10/components.json",
+        "research/continuation_10_14/global10/kernel_inputs.json",
+        "research/continuation_10_14/global10/recurrence_spec.json",
+        "research/continuation_10_14/global10/common_211_31_order4.json",
+        "research/continuation_10_14/global10/common_211_31_verification.json",
+        "research/continuation_10_14/recurrence10/orbit4_recurrence_order5.json",
+        "research/continuation_10_14/spectral22/orbit22_recurrence_order12.json",
+        "research/continuation_10_14/spectral31/orbit31_recurrence_order253.json",
+        "research/continuation_10_14/combinatorics10/orbit211_recurrence_order145.json",
+        "research/continuation_10_14/combinatorics10/common_22_211_order4.json",
+        "research/continuation_10_14/combinatorics10/common_22_211_verification.json"
+      ]
+    },
+    {
+      "id": "shared_211_31",
+      "category": "identity",
+      "description": "Exact Z[n] common order4 factor inclusions in formal type211 and31 recurrences",
+      "command": [
+        "{python}",
+        "research/continuation_10_14/global10/verify_common21131.py"
+      ],
+      "requires": [
+        "research/continuation_10_14/global10/verify_common21131.py",
+        "research/continuation_10_14/global10/common_211_31_order4.json",
+        "research/continuation_10_14/combinatorics10/verify_common_factor.cpp",
+        "research/continuation_10_14/combinatorics10/orbit211_recurrence_order145.json",
+        "research/continuation_10_14/spectral31/orbit31_recurrence_order253.json"
+      ]
+    },
+    {
+      "id": "global_cofactor_diagnostics",
+      "category": "diagnostic",
+      "description": "Fixed epsilon cofactor checks against original definition terms at n1,2,7,31,100; these are separate from primary q(G) coefficient evaluation",
+      "command": [
+        "{python}",
+        "research/continuation_10_14/global10/verify_global.py",
+        "research/continuation_10_14/global10/recurrence_spec.json",
+        "--terms",
+        "research/continuation_10_14/combinatorics10/terms_mod_1000000007.txt"
+      ],
+      "requires": [
+        "research/continuation_10_14/global10/verify_global.py",
+        "research/continuation_10_14/global10/combine.py",
+        "research/continuation_10_14/global10/symbolic_coefficients.py",
+        "research/continuation_10_14/global10/kernel_certificate.py",
+        "research/continuation_10_14/global10/components.json",
+        "research/continuation_10_14/global10/kernel_inputs.json",
+        "research/continuation_10_14/global10/recurrence_spec.json",
+        "research/continuation_10_14/global10/common_211_31_order4.json",
+        "research/continuation_10_14/global10/common_211_31_verification.json",
+        "research/continuation_10_14/recurrence10/orbit4_recurrence_order5.json",
+        "research/continuation_10_14/spectral22/orbit22_recurrence_order12.json",
+        "research/continuation_10_14/spectral31/orbit31_recurrence_order253.json",
+        "research/continuation_10_14/combinatorics10/orbit211_recurrence_order145.json",
+        "research/continuation_10_14/combinatorics10/common_22_211_order4.json",
+        "research/continuation_10_14/combinatorics10/common_22_211_verification.json",
+        "research/continuation_10_14/combinatorics10/terms_mod_1000000007.txt"
+      ]
+    }
+  ],
+  "dependencies": [
+    "Python3",
+    "SymPy",
+    "NumPy",
+    "C++17 and GMP for shared_211_31"
+  ]
+}

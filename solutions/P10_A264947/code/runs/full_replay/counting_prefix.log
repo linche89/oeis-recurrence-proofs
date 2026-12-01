@@ -1,0 +1,22 @@
+2 60 states=4 elapsed=0.0007886s
+3 3201 states=7 elapsed=0.0009792s
+4 184740 states=11 elapsed=0.0010634s
+5 11375145 states=16 elapsed=0.0011289s
+6 730983420 states=23 elapsed=0.0012021s
+7 402531225 states=31 elapsed=0.0013006s
+8 992480190 states=41 elapsed=0.0013826s
+9 308133015 states=53 elapsed=0.001458s
+10 995702977 states=67 elapsed=0.0015646s
+20 773515367 states=358 elapsed=0.0020829s
+PASS exact definition table comparison: prime=1000000007, n=0..32
+2 60 states=4 elapsed=0.0010282s
+3 3201 states=7 elapsed=0.0012196s
+4 53698 states=11 elapsed=0.001299s
+5 40012 states=16 elapsed=0.0013729s
+6 31144 states=23 elapsed=0.0014826s
+7 6668 states=31 elapsed=0.0015703s
+8 29046 states=41 elapsed=0.0016643s
+9 56073 states=53 elapsed=0.0030825s
+10 40802 states=67 elapsed=0.0031362s
+20 48145 states=358 elapsed=0.0036314s
+PASS exact definition table comparison: prime=65521, n=0..32

@@ -1,0 +1,367 @@
+\section{Lower bounds for the counting sequence and for common operators}\label{sec:nosmall}
+
+\subsection{A singularity forced by the count}
+There are \(w_n=4\cdot3^{n-1}\) proper labelled words of length \(n\) and
+at most \(c_n=\binom{n+3}{3}\) content vectors. Choose a largest content
+class. Pick four words independently in this class and apply the four
+cyclic permutations of the alphabet, one to each row. Every colour then
+occurs \(n\) times in the array. The assignment of labelled rows is
+injective before quotienting by the colour action. Thus
+\[
+ \frac{w_n^4}{24c_n^4}\le a(n)\le \frac{w_n^4}{24}.
+\]
+Consequently \(A(x)=\sum_{n\ge1}a(n)x^n\) has radius \(1/81\) and is
+singular at the positive endpoint. Indeed its twelfth derivative tends
+to infinity there: the lower bound is a positive constant times
+\(81^n/n^{12}\) for all sufficiently large \(n\).
+
+An eventual recurrence gives an inhomogeneous differential equation
+\[
+ \sum_{j=0}^r x^{r-j}p_j(\theta-j)A(x)=B(x),
+ \qquad \theta=x\,d/dx,\quad B\in\Q[x].
+\]
+This follows by multiplying its equations by \(x^{n+r}\) and summing;
+the omitted finite prefixes contribute to \(B\). The coefficient of
+the highest derivative is \(x^{r+D}T_P(1/x)\). If it were nonzero at
+\(1/81\), continuation across an ordinary point would contradict the
+singularity. For \(D=0\) the same conclusion follows by division in the
+displayed equation. Hence \(T_P(81)=0\). For integer \(P\), Gauss's
+lemma gives \(T_P=(z-81)U\) with \(U\in\Z[z]\). The first nonzero
+coefficient of \(T_P\) is a nonzero multiple of \(81\).
+In Mahler-measure terms, \(\mathcal M(T_P)\ge81\) and
+\(\mathcal M(T_P)\le\|T_P\|_2\le\sqrt{r+1}\,H(P)\); the coefficient
+argument removes the factor \(\sqrt{r+1}\) in this case.
+
+\subsection{The generic observation rank and the particular periods}
+Over \(K=\Q(n)\), start each component at the \(s\) coordinate unit vectors,
+where \(s\) is its order, and propagate by its recurrence. The matrix
+of successive observations of their sum has \(416\) columns. A row
+relation of order \(r\) is exactly a common left multiple: testing one
+block at a time kills each right remainder, since the first \(s\) states
+are arbitrary. A first row dependence propagates by the shift
+(Lemma~\ref{lem:prop}). Thus the generic rank equals the order of the monic
+common generator. Right division in the Ore polynomial ring proves uniqueness.
+
+Here are certificates for the two rank inequalities. At \(n=1000\) over
+\(\mathbb F_{134217689}\) all divisions used in the first \(406\) rows are
+regular and those rows have rank \(406\). For the reverse inequality let
+\(B\) be the common order-four right factor of \(L_{31},L_{211}\), and \(C\)
+that of \(L_{22},L_{211}\). Pairing fundamental solutions with opposite
+signs in the corresponding two blocks gives eight independent zero-output
+states. Pairing \((-3)^n\) between types \(211\) and \(1111\) gives a ninth.
+For a tenth, write \(H_{\sigma B}B=L_\sigma\), and similarly for \(C\)
+in the blocks where they occur. The supplied rational functions \(u,v,w\)
+give \(f=(-3)^nu,\ g=(-3)^nv,\ h=(-3)^nw\) with \(u\ne0\) and
+\[
+ L_4f=H_{31B}g=H_{22C}h=0,\qquad
+ L_{211}f+H_{211B}g+H_{211C}h=0 .
+\]
+Solve \(Bb=g,\ Cc=h\) forward with zero initial states. The tuple
+\((f,b,c,-f-b-c,0)\) satisfies the five recurrences and has zero output.
+Factoring out the common \((-3)^n\) gives a state over \(K\); its type-\(4\)
+coordinate distinguishes it from the preceding nine. This proves rank
+\(416-10=406\), also for every observation window of length at least \(406\).
+
+Nonvanishing can be checked on an actual integration cycle. Choose
+an admissible chamber with \(|w_1|\gg|w_2|\gg|w_3|\gg|w_4|\). In type
+order \(4,31,22,211,1111\), its first and fourth component values are
+\[
+\begin{array}{c|rrrrr}
+n&4&31&22&211&1111\\ \hline
+1&63/8&-21/2&9/4&3/2&-1/8\\
+4&6594153/32&-15105/8&834327/32&-182061/4&27/8
+\end{array}
+\]
+For the coefficient calculation, put \(w=(1,x,xy,xyz)\) before balancing,
+and restore \(G=e_4(w)\) in \(p=u^4-Eu^2-2Fu-3G\). Homogeneity turns
+the balanced constant term of a trace into its
+\([x^{3n}y^{2n}z^n]\) coefficient. With
+\(g_n=u^{n-1}(Au^3+2Eu^2+3Fu+4G)\), the coefficients in \(t\) of
+\(\operatorname{Res}_u(p,t p'-g_n)/\disc(p)\) are the signed elementary
+symmetric functions of the four \(b_i\lambda_i^n\). They give the orbit
+sums by the multinomial expansion. The discriminant divided by \(x^7y^2\)
+has constant term \(16\), so all Taylor divisions use a unit; divide
+the five extracted coefficients by \(24\). The trailing coefficient
+of each \(L_\sigma\) has no integer root \(m\ge4\), as exact integer-root
+tests on the supplied polynomials verify. A last nonzero term at such an
+\(m\) would force that coefficient to vanish. All five periods in this
+chamber therefore have infinite support.
+
+For the particular sequence the annihilators on germs at infinity form a
+left ideal containing \(L_*\). Its monic generator \(M_a\) consequently
+right-divides \(L_*\). Section~\ref{sec:periodorder} uses the certified
+differential equations of the periods to show that this divisor is proper.
+
+There is also a test for omitting a whole input block. At \(n=1000\)
+append the column of 420 actual counts to the regular observation window
+of the remaining blocks, modulo \(65521\). Omitting respectively
+\(4,31,22,211\) changes the ranks from \(402,158,399,270\) to
+\(403,159,400,271\). The former numbers are also characteristic-zero
+upper bounds. For the first three omissions the paired solutions above
+give defects \(9,5,5\) in ambient dimensions \(411,163,404\).
+For the last omission \(B,C\) have the common order-one right factor
+\[
+ S-\frac{16n^3+84n^2+149n+126}{16n^3+36n^2+29n+45},
+\]
+as exact division verifies. This gives one defect in dimension \(271\).
+The augmented modular rank exceeds the respective rational upper bound
+in all four cases. Thus none of these four blocks can be omitted in a
+representation valid for every \(n\ge1\), even on changing the initial
+states of the others. The \(1111\) period, although nonzero, can be
+absorbed into the \(211\) block because \(S+3\) right-divides \(L_{211}\).
+
+\input{period-order-proof}
+
+\subsection{Finite exclusions for the actual sequence}
+We first identify a regular range on which eventual vanishing can be tested.
+Let \(x(n+1)=C(n)x(n)\) be the joint state system, and \(o\) its sum
+observable. The endpoint checks above make \(C,C^{-1}\) regular for every
+integer \(n\ge4\). For a fixed polynomial operator \(P\), write
+\((Pa)(n)=c(n)x(n)\); the rational row \(c\) combines forward state
+transitions and is regular on the same range. Put \(H_0(t)=c(t)\) and
+\(H_{j+1}(t)=H_j(t+1)C(t)\). Let \(q\) be the rank over \(\Q(t)\) of
+all these rows and \(V_n=\operatorname{span}_{\C}\{H_j(n):j\ge0\}\).
+Vanishing of the generic \((q+1)\)-minors gives \(\dim V_n\le q\).
+One nonzero \(q\)-minor attains this rank for every sufficiently large
+\(n\) (the case \(q=0\) is immediate). Since \(V_{n+1}C(n)\subseteq V_n\)
+and \(C(n)\) is invertible, the dimensions are nonincreasing. They must
+therefore equal \(q\) at every \(n\ge4\) and the inclusion is equality.
+If \(Pa\) vanishes on a tail, its state annihilates these rows there;
+the equality transports this property back to \(n=4\).
+
+Columns of the term matrix are indexed by \((j,k)\) in ascending
+lexicographic order; row \(n\) contains \(n^k a(n+j)\).
+A nonzero determinant modulo a prime excludes every rational recurrence
+in the corresponding rectangle that is valid at every \(n\ge1\).
+One can clear denominators and divide numerical content before reduction.
+For \((37,37)\) use rows \(n=1,\ldots,1443\) and one last row supported
+on \(k=37\) with entries \(81^j\). This last equation is \(T_P(81)=0\)
+if the degree is \(37\), and is automatic if the degree is smaller.
+The resulting determinant is \(50625\bmod 65521\).
+The two older \(1406\)-column checks have determinants \(41887,33019\)
+for \((36,37),(37,36)\), respectively.
+
+For the larger rectangles one can extend the tabulated residue sequence
+without assigning residues to individual complex periods. At \(n_0=1000\)
+form the rational observation matrix for indices \(1000,\ldots,2654\).
+All component transitions in this window are regular modulo \(p=65521\).
+The first 406 rows have a minor that is a unit at \(p\).
+The generic upper rank \(406\) proved above bounds the rank of the
+specialized rational matrix. Thus the selected 406 columns span the
+entire output space. Solving on the first 406 \emph{actual} terms gives
+coordinates in \(\Z_{(p)}\); advancing them modulo \(p\) gives the residues
+of the actual sequence throughout the window. This also agrees with
+every unused term through \(1480\). For \((r,D)=(50,50)\) and \((405,4)\)
+take \((r+1)(D+1)\) consecutive rows of the term matrix. Starting at
+\(n=1\) gives determinants \(1567,62972\bmod 65521\), respectively;
+starting at \(n=4\) gives \(34497,5118\bmod 65521\). The regular-range
+argument makes the latter two determinants exclusions of eventual
+recurrences. This proves Theorem~\ref{thm:exclusion}.
+
+\subsection{Degree of the order-406 common generator}
+Fix \(p=134217689\). The finite-field certificate supplies a polynomial
+operator \(\bar L\) of order \(406\); its coefficient polynomials in
+\(\mathbb F_p[n]\) have gcd one, and their maximum degree \(7684\) is
+attained at the head. The generic-window rank test excludes smaller common
+order. For input order \(s\) and degree \(d\), fixed-step right
+pseudo-division leaves remainders of degree at most \(7684+(407-s)d\).
+The verifier checks one more than this many distinct regular base points
+on a full basis of solutions for each input, proving zero remainders.
+
+Reduce the primitive integer representative of \(L_*\) modulo \(p\).
+It remains nonzero. The cleared right remainders specialize to zero since
+the input heads remain nonzero polynomials. Its order must therefore
+still be \(406\). It is a rational-function scalar times \(\bar L\);
+the gcd-one condition makes that scalar a polynomial in \(\mathbb F_p[n]\).
+In particular even the characteristic-zero head has degree at least \(7684\).
+Reduction may introduce an additional polynomial gcd.
+
+For the upper bound, define \(h(U)\) for a subspace of \(K^{407}\)
+as the maximum degree of its polynomial Pl\"ucker coordinates after removing
+their gcd in \(\Q[n]\). Complementary minors give \(h(U)=h(U^\perp)\).
+The subspace inequality is
+\[
+ h(U+V)+h(U\cap V)\le h(U)+h(V).
+\]
+To see this, choose a basis of the intersection and extend it to bases of
+both spaces. At each place of \(\Q(n)\), a change of coordinates over the
+local valuation ring, invertible over that ring, sends the saturated
+intersection to the first coordinate axes. The maximum norm of the minors
+is invariant under this change. In the quotient by those axes the
+ultrametric triangle inequality bounds the norm of the exterior product
+of the two extensions by the product of their norms. Restoring the
+intersection factor and summing the logarithmic inequalities over all
+places, with their degrees, gives the stated inequality by the product formula.
+
+Let \(U_\sigma\) be the \(407\)-coordinate window of solutions of \(L_\sigma\).
+Its orthogonal has a polynomial basis over \(K\) given by shifts
+\(S^jL_\sigma,\ 0\le j\le m=406-r_\sigma\). Thus its maximal minors have
+degree at most \((m+1)d_\sigma\) before cancellation. For types \(4,22\),
+the adjacent rows admit a monic divisor \(A(n+j)\) of degree \(18,48\),
+respectively, after subtracting a polynomial multiple of the preceding
+row. Indeed, writing the input coefficients as \(b_i(z)\), put
+\(u=-b_{s-1}(z), v=b_s(z-1)\). Direct polynomial division verifies that
+\(v\) is a unit modulo \(A\) and that
+\(u b_{i+1}(z-1)+v b_i(z)\equiv0\bmod A\) for every output index
+(missing coefficients are zero). Perform these row replacements in
+descending \(j\). Removing the \(m\) row factors gives the bounds
+\[
+\begin{array}{c|rrrr}
+\sigma &31&211&22&4\\\hline
+h(U_\sigma)\ \text{at most}&2464&2358&2418&2430
+\end{array}
+\]
+The successive intersections when these four spaces are added in the order
+shown are the \(B\)-window, the \(C\)-window, and the line of the shifted
+\(f\)-window. The exhibited dimensions \(4,4,1\) exhaust the defect
+\(253+145+12+5-406=9\); the \(1111\) space already lies in \(U_{211}\).
+
+Their respective heights are at least \(421,414,415\). For the first
+two witnesses, initialize the first four states to the identity and
+propagate in \(\mathbb F_p(n)\) through shift \(406\). The lcm of the
+reduced denominators of the window entries has degree \(421\) for \(B\)
+and \(414\) for \(C\). These denominators divide the pivot Pl\"ucker
+coordinate, by the single-column replacement formula. The complementary
+shift-row matrix retains full rank modulo \(p\) by its triangular endpoint
+minor, so its primitive Pl\"ucker coordinates specialize to the same line;
+removing a new gcd can only decrease their degree. For the \(f\)-line
+the lcm of the denominators of \(u(n+j)/u(n)\), \(0\le j\le406\), has
+degree \(415\) already in \(\Q[n]\). The codimension-one sum of the
+windows has a primitive normal vector equal to the coefficient vector of
+\(L_*\). Subspace subadditivity now bounds its degree by
+\(2464+2358+2418+2430-421-414-415=8420\).
+
+\subsection{Height in every order}
+If a multiplier has coefficients in \(K\), take the largest leading
+Laurent exponent at \(n=\infty\) when defining its top symbol. Changing
+\(n\) to \(n+j\) preserves its leading Laurent coefficient. Multiplication
+of operators therefore multiplies their top symbols in the domain \(\Q[z]\).
+Let \(F\) be the primitive lcm of the five input symbols. For every
+nonzero integer common left multiple, \(F\mid T_P\) in \(\Z[z]\), by
+Gauss's lemma. The input arrays give \(\deg F=388\) and
+\(\mathcal M(F)>2^{1037}\). For the latter certificate start with \(F\)
+and iterate seven root-squaring steps
+\(E(z^2)+zO(z^2)\mapsto E(z)^2-zO(z)^2\).
+The final polynomial \(F_7\) satisfies
+\[
+ |[z^{85}]F_7|>\binom{388}{85}2^{128\cdot1037}.
+\]
+For a degree-\(d\) polynomial the \(j\)-th coefficient is bounded by
+\(\binom{d}{j}\) times its Mahler measure, and each step squares that
+measure. Since a nonzero integral quotient has Mahler measure at least
+one, \(\sqrt{r+1}H(P)\ge\|T_P\|_2\ge\mathcal M(T_P)\ge\mathcal M(F)\).
+An interior-radius estimate removes the dependence on order.
+The polynomial \(F\) has exactly \(84\) roots in the open unit disk,
+counted with multiplicity. To check this, divide out \((z+1)(z-1)^5\)
+and apply five root-squaring steps. For the resulting polynomial the
+absolute coefficient of \(z^{84}\) exceeds the sum of all the other
+absolute coefficients. Rouch\'e's theorem gives the root count, which
+root squaring preserves. Write \(T_P=z^v FQ\), with \(Q\in\Z[z]\)
+and \(Q(0)\ne0\), and put \(T=z^{-v}T_P\). For \(0<\rho<1\),
+\[
+ \rho^{84}\mathcal M(F)\ \le\ \mathcal M(T(\rho z))
+ \ \le\ \|T(\rho z)\|_2\ \le\ \frac{H(P)}{\sqrt{1-\rho^2}} .
+\]
+Indeed \(\mathcal M(Q(\rho z))\ge |Q(0)|\ge1\), and each interior
+root of \(F\) costs a factor of at most \(1/\rho\) in passing from
+\(\mathcal M(F)\) to \(\mathcal M(F(\rho z))\). Set \(\rho^2=84/85\);
+the exact inequality \(256\cdot84^{84}>85^{85}\) gives
+\(H(P)>\mathcal M(F)/16>2^{1033}\), or at least \(1034\) binary digits
+for every order. This proof uses \(F\mid T_P\) for common left multiples.
+This completes the proof of Theorem~\ref{thm:universal}.
+
+\subsection{What the modular order--degree calculation proves}
+Over \(E=\Q\) or \(\mathbb F_p\) let \(\mathcal U_k(E)\) consist of
+polynomial common left multiples of order at most \(406+k\), represented
+by coefficient vectors padded with zeros. This is a saturated \(E[n]\)-module
+of rank \(k+1\). Write \(\delta_i(E,k)\) for the \(n\)-row degrees of a
+row-reduced basis, \(0\le i\le k\). For the certificate prime one has
+\[
+ \sum_i\delta_i(\mathbb F_p,k)=7684+33k,\qquad
+ \sum_i\delta_i(\Q,k)\ \ge\ 7684+33k
+ \qquad(0\le k\le405).
+\]
+Here is a finite verification of the range and of the direction of the
+inequality. Write \(R_i=S^i\bar L\), and let \(a_0,a_{406}\) be the
+end coefficients of \(\bar L\). The monic polynomial
+\(G(n)=\gcd(a_0(n),a_{406}(n+1))\) has degree \(7651\). A single
+\(c(n)\) gives \(R_1-cR_0\equiv0\bmod G\) in all 408 coordinates.
+The archived test also verifies that
+\(\gcd(a_0(n),a_{406}(n+j))=1\) for \(0\le j\le405,\ j\ne1\).
+Descending adjacent row operations show that every maximal minor of
+\((R_0,\ldots,R_k)\) is divisible by \(\prod_{i=0}^{k-1}G(n+i)\).
+Conversely, taking the first \(t\) and last \(k+1-t\) columns gives the
+split minors \(\prod_{i<t}a_0(n+i)\prod_{j\ge t}a_{406}(n+j)\), with
+indices between \(0\) and \(k\). Fix an irreducible polynomial and mark
+the indices where the respective factors vanish modulo it. If no trailing
+mark \(i\) precedes or equals a leading mark \(j\), some cut has valuation
+zero. Otherwise \(j=i+1\) is the only possible crossing by the offset test;
+two such pairs would give a crossing of length at least two.
+The cuts \(t=i,i+2\) then bound the common valuation by the smaller
+of the two marked valuations, namely its valuation in \(G(n+i)\).
+Thus the gcd of the split minors divides the stated product. By Smith form this
+determines the index of the shift rows in their saturation. Their highest
+\(n\)-degree rows \(z^iT_{\bar L}(z)\) are independent, so their maximum
+minor degree is \((k+1)7684\). After division by the determinantal gcd,
+the maximum minor degree equals the sum of the row degrees of a reduced
+basis, proving the finite-field equality.
+
+For any degree ceiling \(d\), fixed-step pseudo-remainders give an integer
+linear system for this box. Its nullity can increase upon reduction modulo
+\(p\). On either field the dimension of the truncated module equals
+\(\sum_i\max(0,d+1-\delta_i)\) by the predictable-degree property.
+Comparing these expressions for large \(d\) proves the characteristic-zero
+inequality. This comparison supplies neither the reverse inequality nor
+an order--degree identity for the particular counting sequence.
+
+\paragraph{A characteristic-zero bound for all \(k\).}
+For every \(r\ge406\) there is a monic degree-\(32\) factor forced in
+the head of every order-\(r\) common operator. Its roots are \(t-r\),
+where \(t=-7,-6,\ldots,11\) except \(-1\), together with
+\(-3/2,-1/2\). The integer times \(-3,0,1,2,3,4,5\) occur a second
+time and \(0,1,2,3,4\) a third time. The certificate is local at \(t\):
+for each listed multiplicity \(e\), substitute \(n=t-r+\tau\).
+Over \(\Q[\tau]/(\tau^e)\), solve the component window equations with
+zero entries before time \(-7\) (offset by \(1/2\) for the half-integer
+tests). The exact rank test supplies a sum zero before the terminal entry
+and with a unit at that entry. These jets lift to genuine finite-window
+solutions over \(\Q(\tau)\): lift the prescribed state entries at the
+component anchors and propagate. The checker verifies that every division
+is by a unit there, including every backward step on the whole arithmetic
+ray by an exact root calculation. Applying a common operator to these
+solutions forces its terminal coefficient to vanish modulo \(\tau^e\).
+This certificate concerns the full solution windows, rather than a
+particular evaluation of \(a(n)\).
+
+Inductively take a basis in order-echelon form for \(\mathcal U_k(\Q)\).
+At order \(406+j\) the ideal of possible head polynomials is principal;
+adjoin a row for its generator to the basis at the preceding order.
+The final \(k+1\) columns of these rows have a triangular minor. Its first
+diagonal entry has degree at least \(7684\) and the others have degree at
+least \(32\) each. The degrees of maximum minors are invariant under a
+unimodular basis change. Hence for every \(k\ge0\)
+\[
+ \sum_i\delta_i(\Q,k)\ \ge\ 7684+32k .
+\]
+
+\paragraph{Replaying the certificates.}
+The solution directory contains the following independent Python checks:
+{\small\begin{verbatim}
+code/independent/verify_component_values.py
+code/independent/verify_drop_one.py
+code/independent/verify_no_small37.py
+code/independent/verify_sequence_rectangles.py
+code/independent/desingularize_period.py
+\end{verbatim}}
+Run the common-operator checks in \path{work/p10_explicit/}:
+{\small\begin{verbatim}
+python verify406_char0.py
+python verify406.py
+python bound_lclm_degree.py
+python height_symbol.py
+python verify_adjacent.py --exact-index --k 405
+python verify661_head_factors.py --all-orders
+\end{verbatim}}
+The finite-field operator is in \path{op406_p1.npz} and the rational
+forcing data are in \path{rank406_forcings.json}. Reconstruction of a
+characteristic-zero coefficient table for \(L_*\) is a separate computation.

@@ -1,0 +1,145 @@
+{
+  "package": "package",
+  "started_utc": "20261129T051434Z",
+  "file_audit": {
+    "required_files": 56,
+    "python_files_parsed": 24,
+    "component_manifest_hashes": "PASS",
+    "lower_bound_table_hashes": "PASS"
+  },
+  "checks": [
+    {
+      "id": "type4_base",
+      "category": "identity",
+      "description": "Original type-4 amplitude, connection, and exact Hermite certificate",
+      "result": "PASS",
+      "seconds": 27.147
+    },
+    {
+      "id": "type4_optimized",
+      "category": "identity",
+      "description": "Stored integer Ore identity and order-5 Mellin coefficients",
+      "result": "PASS",
+      "seconds": 1.36
+    },
+    {
+      "id": "type22_base",
+      "category": "identity",
+      "description": "Original type-22 amplitude, full Jacobian, and exact Hermite certificate",
+      "result": "PASS",
+      "seconds": 35.373
+    },
+    {
+      "id": "type22_optimized",
+      "category": "identity",
+      "description": "All frozen integer Ore multipliers, order-12 Mellin coefficients, and leading nonsingularity",
+      "result": "PASS",
+      "seconds": 68.145
+    },
+    {
+      "id": "type31_base",
+      "category": "identity",
+      "description": "Original type-31 amplitude, full Jacobian, and all 16 exact derivative identities",
+      "result": "PASS",
+      "seconds": 83.575
+    },
+    {
+      "id": "type31_mellin",
+      "category": "identity",
+      "description": "Exact conversion to the supplied order-253 recurrence",
+      "result": "PASS",
+      "seconds": 0.53
+    },
+    {
+      "id": "type211_base",
+      "category": "identity",
+      "description": "Original type-211 amplitude, full Jacobian, and exact derivative certificate",
+      "result": "PASS",
+      "seconds": 66.945
+    },
+    {
+      "id": "type211_mellin",
+      "category": "identity",
+      "description": "Exact conversion to the supplied order-145 recurrence",
+      "result": "PASS",
+      "seconds": 4.27
+    },
+    {
+      "id": "shared_22_211",
+      "category": "identity",
+      "description": "Exact common fourth-order recurrence module and elementary shared modes",
+      "result": "PASS",
+      "seconds": 5.798
+    },
+    {
+      "id": "minor_numpy",
+      "category": "lower_bound",
+      "description": "Independent exact 961-by-961 finite-field exclusion minor",
+      "result": "PASS",
+      "seconds": 2.716
+    },
+    {
+      "id": "minor_numpy_36_37",
+      "category": "lower_bound",
+      "description": "Independent exact 1406-by-1406 exclusion minor for order<=36, degree<=37",
+      "result": "PASS",
+      "seconds": 8.828
+    },
+    {
+      "id": "minor_numpy_37_36",
+      "category": "lower_bound",
+      "description": "Independent exact 1406-by-1406 exclusion minor for order<=37, degree<=36",
+      "result": "PASS",
+      "seconds": 8.247
+    },
+    {
+      "id": "minor_cpp",
+      "category": "lower_bound",
+      "description": "All four supplied exact exclusion minors, with term-file hash verification",
+      "result": "PASS",
+      "seconds": 2.453
+    },
+    {
+      "id": "counting_prefix",
+      "category": "diagnostic",
+      "description": "Both direct counting implementations against supplied table prefixes through n=32",
+      "result": "PASS",
+      "seconds": 1.216
+    },
+    {
+      "id": "global_scalar_structure",
+      "category": "identity",
+      "description": "Global cleared-state construction, exact kernel/rank certificates, and exact small expansions of the squarefree-characteristic formula; full416-state expansion is not executed",
+      "result": "PASS",
+      "seconds": 5.26
+    },
+    {
+      "id": "shared_211_31",
+      "category": "identity",
+      "description": "Exact Z[n] common order4 factor inclusions in formal type211 and31 recurrences",
+      "result": "PASS",
+      "seconds": 167.38
+    },
+    {
+      "id": "global_cofactor_diagnostics",
+      "category": "diagnostic",
+      "description": "Fixed epsilon cofactor checks against original definition terms at n1,2,7,31,100; these are separate from primary q(G) coefficient evaluation",
+      "result": "PASS",
+      "seconds": 17.289
+    },
+    {
+      "id": "global_symbolic_small_examples",
+      "category": "diagnostic",
+      "description": "Exact small examples of the literal characteristic/gcd coefficient algorithm; does not expand the 416-state recurrence",
+      "result": "PASS",
+      "seconds": 0.504
+    }
+  ],
+  "notes": [
+    "Identity checks use exact algebra, not discovery data.",
+    "Lower-bound minors are exact finite certificates for their stated rectangles.",
+    "Diagnostic passes are not all-orders proofs.",
+    "Full term regeneration is opt-in and separate."
+  ],
+  "result": "PASS"
+}

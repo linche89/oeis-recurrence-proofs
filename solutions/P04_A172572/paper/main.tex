@@ -1,0 +1,514 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Lf}{\mathcal{L}}
+\DeclareMathOperator{\val}{v}
+
+\title[Recurrence and supercongruences for OEIS A172572]{Binary $3n\times 6$ arrays with row sums $2$ and column sums $n$: proof of Koutschan's recurrence and of Bala's supercongruences (OEIS A172572)}
+\author{TODO}
+\date{November 28, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $a(n)$ be the number of $3n\times 6$ arrays with entries in $\{0,1\}$, all row sums $2$ and all column sums $n$ (OEIS A172572); put $a(0)=1$.
+We prove two sets of conjectures recorded in the OEIS entry.
+\begin{itemize}
+\item $a(n)$ satisfies the order-$3$ linear recurrence with polynomial coefficients of degree $9$ conjectured by Koutschan (2023), for every $n\ge 0$.
+\item For every prime $p$ and all integers $n,r\ge 1$, $a(np^r)\equiv a(np^{r-1}) \pmod{p^{2r}}$; in particular $a(p)\equiv 90\pmod{p^2}$. These two supercongruences were conjectured by Peter Bala (2024).
+\end{itemize}
+For the recurrence we write $a(n)=\frac{(3n)!}{(n!)^6}\,\E[\mathrm{He}_n(Z)^6]$, with $\mathrm{He}_n$ the probabilists' Hermite polynomials and $Z$ a standard Gaussian.
+Gaussian integration by parts closes the relevant mixed moments into an explicit $3\times3$ rational transfer matrix.
+The recurrence then reduces to an identity of rational functions in $n$, which we verify by exact computer algebra.
+The supercongruences have a short computer-free proof.
+It combines Legendre's formula, a ``residual graph'' estimate that uses only the simplicity of $K_6$, and a congruence for products of $p$-adic units in blocks.
+A Lean~4 proof derives the recurrence and both supercongruences from the binary matrix count for their full stated ranges.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $n\ge1$ let $a(n)$ be the number of $3n\times 6$ matrices with entries in $\{0,1\}$ such that every row sums to $2$ and every column sums to $n$.
+This is OEIS A172572 \cite{oeis572}, contributed by R.~H.~Hardin in 2010:
+\[
+a(1),a(2),\dots = 90,\ 67950,\ 90291600,\ 154700988750,\ 306407299538340,\ \dots
+\]
+Equivalently, $a(n)$ is the coefficient of $(x_1\cdots x_6)^n$ in $e_2(x_1,\dots,x_6)^{3n}$, where $e_2$ is the second elementary symmetric polynomial.
+It is also the number of edge-labelled $n$-regular multigraphs on six labelled vertices with $3n$ edges, listed in order.
+We set $a(0)=1$, which counts the empty array.
+
+Kauers and Koutschan \cite{KK23} proved that $a(n)$ is D-finite, i.e.\ satisfies some linear recurrence with polynomial coefficients.
+Koutschan guessed an explicit recurrence of order $3$ and degree $9$, recorded in the OEIS entry (Feb.~26, 2023).
+Neither the existence proof nor the guessing procedure proves that this particular operator annihilates $a$.
+In October 2024 Peter Bala added two conjectured supercongruences to the OEIS entry; he had checked the first for $p\le 73$.
+
+\subsection*{Results}
+We prove both conjectures (Theorems~\ref{thm:rec} and~\ref{thm:bala}).
+The companion sequence A172671, where entries $2$ are also allowed, is treated in a separate note with the same method.
+
+\subsection*{Method}
+For the recurrence, we use a one-dimensional Gaussian representation (Lemma~\ref{lem:bridge}),
+\[
+a(n)=\frac{(3n)!}{(n!)^6}\,\Lf\bigl(\mathrm{He}_n^6\bigr),\qquad \Lf(x^k)=\E[Z^k].
+\]
+Integration by parts with respect to $\Lf$ gives linear relations among the mixed moments
+\[
+\Lf\bigl(x^r\,\mathrm{He}_n^{6-k}\,\mathrm{He}_{n-1}^k\bigr).
+\]
+These relations close up into a $3$-dimensional first-order system $V_{n+1}=T(n)V_n$ with an explicit rational matrix $T(n)$.
+Substituting the system into Koutschan's operator gives an identity in $\Q(n)$, which we check by exact cancellation.
+
+For the supercongruences we expand $a(N)$ as a sum of multinomial coefficients over edge-multiplicity vectors.
+We then show that the sum is congruent termwise, after the substitution $k=pb$.
+
+\section{Statements}
+
+\begin{theorem}[Koutschan's recurrence]\label{thm:rec}
+For every integer $n\ge 0$,
+\begin{multline*}
+(n+2)(n+3)^5(2n+5)(62n^2+217n+191)\,a(n+3)\\
+-9(n+2)(3n+7)(3n+8)\bigl(5084n^6+68634n^5+383756n^4+1137319n^3\\
++1884032n^2+1653960n+601185\bigr)\,a(n+2)\\
+-9(3n+4)(3n+5)(3n+7)(3n+8)\bigl(31372n^5+313720n^4+1227805n^3\\
++2354425n^2+2220988n+827860\bigr)\,a(n+1)\\
++20250(n+1)(3n+1)(3n+2)(3n+4)(3n+5)(3n+7)(3n+8)(62n^2+341n+470)\,a(n)=0 .
+\end{multline*}
+\end{theorem}
+The OEIS offset is $1$, so the conjecture concerns $n\ge1$; the case $n=0$ (with $a(0)=1$) is an extra.
+The leading coefficient has no nonnegative integer root.
+Hence the recurrence and $a(0),a(1),a(2)$ determine the whole sequence.
+
+\begin{theorem}[Bala's supercongruences]\label{thm:bala}
+Let $p$ be a prime and $n,r\ge1$ integers. Then
+\[
+a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}} .
+\]
+In particular, since $a(1)=90$, we have $a(p)\equiv 90\pmod{p^2}$ for every prime $p$.
+\end{theorem}
+
+The exponent $2r$ is sharp in the sense that the congruence modulo $p^{2r+1}$ fails in many instances (Section~\ref{sec:indep}).
+
+\begin{remark}[Asymptotics]\label{rem:asym}
+Choosing each of the $15$ admissible rows uniformly at random exhibits $15^{-3n}a(n)$ as a lattice probability for a random walk in $\Z^5$ with $3n$ steps.
+The walk records the first five coordinates of the running column sums.
+The step distribution has mean $(\frac13,\dots,\frac13)$ and covariance $\lambda I+cJ$ with $(\lambda,c)=(\frac4{15},-\frac2{45})$, so $\det\Sigma=\lambda^5/6$.
+Its support generates $\Z^5$ affinely: the projected steps include $e_i$ and $e_i+e_j$.
+The local central limit theorem for finitely supported lattice walks (e.g.\ \cite{Spitzer}) then gives
+\[
+a(n)\sim \frac{25\sqrt{15}}{128\,\pi^{5/2}}\cdot\frac{3375^n}{n^{5/2}},
+\]
+which is Kotesovec's conjectured asymptotic formula in the OEIS entry.
+We include this standard argument only as a remark.
+The ratio of $a(n)$ to the right-hand side is $0.99980$ at $n=2499$.
+\end{remark}
+
+\section{The Gaussian representation}
+
+Let $\Lf:\Q[x]\to\Q$ be the linear functional with
+\[
+\Lf(x^{2m})=(2m-1)!!=\frac{(2m)!}{2^m m!},\qquad \Lf(x^{2m+1})=0,
+\]
+i.e.\ $\Lf(f)=\E[f(Z)]$ for a standard real Gaussian $Z$.
+Define polynomials $Q_n$ by
+\begin{equation}\label{eq:Qgen}
+\exp\!\bigl(xt-\tfrac12 t^2\bigr)=\sum_{n\ge0}Q_n(x)\frac{t^n}{n!},
+\end{equation}
+so $Q_n=\mathrm{He}_n$ (probabilists' Hermite polynomials).
+Equivalently, $Q_0=1$, $Q_1=x$ and
+\begin{equation}\label{eq:Qrec}
+Q_{n+1}=xQ_n-nQ_{n-1}\qquad(n\ge1).
+\end{equation}
+
+\begin{lemma}[Gaussian bridge]\label{lem:bridge}
+For every $n\ge0$,
+\[
+a(n)=\frac{(3n)!}{(n!)^6}\,\Lf\bigl(Q_n^6\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $P(x)=e_2(x_1,\dots,x_6)=\frac12\bigl((\sum x_i)^2-\sum x_i^2\bigr)$.
+A binary row with sum $2$ is a pair $\{i<j\}$, i.e.\ a monomial $x_ix_j$ of $P$, and every such monomial has coefficient $1$.
+Expanding the product of the $3n$ ordered rows gives $a(n)=[x_1^n\cdots x_6^n]\,P^{3n}$.
+
+Work in the formal power series ring $\Q[[x_1,\dots,x_6]]$ and apply $\Lf$ coefficientwise in an auxiliary variable $z$.
+Since $\Lf(e^{zs})=e^{s^2/2}$ as formal power series in $s$, we obtain
+\[
+\Lf\Bigl(\prod_{i=1}^6 e^{zx_i-x_i^2/2}\Bigr)=e^{(\sum x_i)^2/2-\sum x_i^2/2}=e^{P(x)}.
+\]
+Each coefficient involves only finitely many moments of $\Lf$.
+By \eqref{eq:Qgen}, the coefficient of $(x_1\cdots x_6)^n$ on the left is $\Lf(Q_n^6)/(n!)^6$.
+On the right, $P$ is homogeneous of degree $2$.
+So only the term $P^{3n}/(3n)!$ of $e^P$ contributes to a monomial of degree $6n$.
+Comparing coefficients gives the claim.
+\end{proof}
+
+The values $\Lf(Q_1^6)=15$ and $3!\cdot 15=90=a(1)$ illustrate the normalisation.
+
+\section{Integration by parts and the transfer matrix}
+
+\begin{lemma}\label{lem:ibp}
+For all $f\in\Q[x]$, $\Lf(xf)=\Lf(f')$.
+\end{lemma}
+\begin{proof}
+By linearity it suffices to take $f=x^k$.
+If $k=0$, both sides vanish.
+If $k\ge1$, then $\Lf(x^{k+1})=k\,\Lf(x^{k-1})$, by the recursion $(2m+1)!!=(2m+1)(2m-1)!!$ or by parity.
+\end{proof}
+
+\begin{lemma}\label{lem:deriv}
+$Q_n'=nQ_{n-1}$ for $n\ge1$, $Q_0'=0$.
+Moreover, for every $m\ge0$,
+\[
+Q_m'=-(Q_{m+1}-xQ_m).
+\]
+\end{lemma}
+\begin{proof}
+The first claim follows by differentiating \eqref{eq:Qgen} in $x$, or by induction from \eqref{eq:Qrec}.
+For $m=0$ the second claim reads $0=-(x-x)$.
+For $m\ge1$, \eqref{eq:Qrec} gives $-(Q_{m+1}-xQ_m)=mQ_{m-1}=Q_m'$.
+\end{proof}
+
+Fix $n\ge1$ and write $y=Q_n$, $z=Q_{n-1}$, so that $y'=nz$ and $z'=-(y-xz)$.
+For $r\ge0$ and $a,b\ge0$ put
+\[
+M(r,a,b)=\Lf\bigl(x^ry^az^b\bigr),\qquad M_{r,k}=M(r,6-k,k)\quad(0\le k\le6).
+\]
+By parity ($Q_m(-x)=(-1)^mQ_m(x)$), $M_{r,k}=0$ when $r+k$ is odd.
+
+\begin{lemma}[IBP relations]\label{lem:rel}
+For all $r,a,b\ge0$,
+\[
+(1-b)\,M(r+1,a,b)=r\,M(r-1,a,b)+a\,n\,M(r,a-1,b+1)-b\,M(r,a+1,b-1),
+\]
+where terms with a vanishing prefactor are omitted.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:ibp} to $f=x^ry^az^b$.
+Then
+\[
+f'=rx^{r-1}y^az^b+a\,n\,x^ry^{a-1}z^{b+1}-b\,x^ry^{a+1}z^{b-1}+b\,x^{r+1}y^az^b .
+\]
+Move the last term to the left.
+\end{proof}
+
+In particular, the instance $(r,a,b)=(0,5,1)$ reads $0=5n\,M_{0,2}-M_{0,0}$, i.e.
+\begin{equation}\label{eq:I0}
+I_0=5n\,I_2,\qquad I_k:=M_{0,k}=\Lf(Q_n^{6-k}Q_{n-1}^k).
+\end{equation}
+The coefficient $1-b$ vanishes for $b=1$.
+For $b=1$ we therefore combine three relations.
+The relations at $(r,6,0)$ and $(r+1,5,1)$, minus that at $(r,4,2)$ times $-5n$, give for $r\ge1$
+\begin{equation}\label{eq:k1}
+(4n+r+1)\,M_{r,1}=r\,M_{r-1,0}+5nr\,M_{r-1,2}+20n^2M_{r,3}.
+\end{equation}
+The coefficient $4n+r+1$ is positive.
+
+\begin{proposition}[Moment closure]\label{prop:closure}
+Every $M_{r,k}$ with $r\le 6$ is a $\Q(n)$-linear combination of $I_2,I_4,I_6$.
+The combination is obtained by finitely many applications of Lemma~\ref{lem:rel} and \eqref{eq:I0}--\eqref{eq:k1}, with denominators that are products of nonzero constants and factors $4n+r+1$.
+\end{proposition}
+\begin{proof}
+For $k\ne1$, Lemma~\ref{lem:rel} with $(a,b)=(6-k,k)$ expresses $M_{r+1,k}$ through moments with smaller first index.
+For $k=1$ use \eqref{eq:k1}.
+Its right-hand side involves $M_{r-1,\cdot}$ and $M_{r,3}$, and $M_{r,3}$ is reduced by Lemma~\ref{lem:rel} to first index $r-1$.
+Induction on $r$ ends at the base moments $M_{0,k}=I_k$.
+Odd $k$ vanish by parity, and $I_0$ is eliminated by \eqref{eq:I0}.
+\end{proof}
+
+At level $n+1$ the pair $(y,z)$ becomes $(Q_{n+1},Q_n)=(xy-nz,\ y)$.
+Hence
+\begin{equation}\label{eq:shift}
+I_k(n+1)=\Lf\bigl((xy-nz)^{6-k}y^k\bigr)=\sum_{j=0}^{6-k}\binom{6-k}{j}(-n)^j\,M_{6-k-j,\,j}(n).
+\end{equation}
+Reducing the right-hand side by Proposition~\ref{prop:closure} gives the following transfer matrix.
+
+\begin{proposition}\label{prop:T}
+Let $V_n=(I_2(n),I_4(n),I_6(n))^{\mathsf T}$. For every $n\ge1$, $V_{n+1}=T(n)V_n$ with
+\[
+T(n)=\begin{pmatrix}
+\dfrac{3n(102n^4+204n^3+145n^2+43n+5)}{(n+1)(2n+1)} &
+-\dfrac{9n^4(62n^2+93n+36)}{2(n+1)(2n+1)} &
+-\dfrac{5n^6}{2(n+1)}\\[2ex]
+\dfrac{n(62n^2+31n+5)}{2n+1} & -\dfrac{60n^4}{2n+1} & 0\\[2ex]
+5n&0&0
+\end{pmatrix},
+\]
+and $V_1=(3,1,1)^{\mathsf T}$.
+Moreover $a(n)=\frac{(3n)!}{(n!)^6}\cdot 5n\,I_2(n)$ for $n\ge1$.
+\end{proposition}
+\begin{proof}
+The matrix is the result of the finite reduction just described.
+Each row $k$ is an explicit identity in the free symbols $M(r,a,b)$:
+\[
+I_k(n+1)-\sum_l T_{kl}(n)I_l(n)=\sum_{i}\lambda_{k,i}(n)\,\mathrm{Rel}_i,
+\]
+where $\mathrm{Rel}_i$ is the difference of the two sides of Lemma~\ref{lem:rel} at an explicit triple $(r_i,a_i,b_i)$, and $\lambda_{k,i}\in\Q(n)$.
+Row $I_2$ uses $11$ relations, row $I_4$ uses $5$, and row $I_6$ uses one, namely $(0,5,1)$.
+These multipliers are part of our certificate files and are re-checked in Lean (Section~\ref{sec:lean}).
+Since $Q_1=x$ and $Q_0=1$, we have $V_1=(\Lf(x^4),\Lf(x^2),\Lf(1))=(3,1,1)$.
+The last claim combines Lemma~\ref{lem:bridge} with \eqref{eq:I0}.
+\end{proof}
+
+All denominators in $T(n)$ are nonzero for $n\ge1$.
+The relations need $n\ge1$, since $Q_{n-1}$ must exist; \eqref{eq:I0} indeed fails at $n=0$.
+
+\section{Proof of Theorem~\ref{thm:rec}}
+
+Let $p_0,\dots,p_3$ be the coefficients of $a(n),\dots,a(n+3)$ in Theorem~\ref{thm:rec}, $\ell(n)=(5n,0,0)$,
+\[
+B_0=I,\quad B_j(n)=T(n+j-1)\cdots T(n),\qquad g_j(n)=\frac{\prod_{u=1}^{3j}(3n+u)}{\prod_{u=1}^{j}(n+u)^6}.
+\]
+Note that $g_j(n)=\frac{(3n+3j)!/(3n)!}{((n+j)!/n!)^6}$.
+
+\begin{proposition}[Rational certificate]\label{prop:cert}
+In $\Q(n)^{1\times 3}$,
+\begin{equation}\label{eq:cert}
+\sum_{j=0}^{3}p_j(n)\,g_j(n)\,\ell(n+j)\,B_j(n)=0 .
+\end{equation}
+\end{proposition}
+This is a finite computation in the field $\Q(n)$.
+We clear denominators and cancel; all three entries are identically zero (Section~\ref{sec:cas}).
+In the cleared form used in Lean, the transfer rows are $D_k(n)I_k(n+1)=\sum_l\tilde T_{kl}(n)I_l(n)$ with $D_2=2(n+1)(2n+1)$, $D_4=2n+1$, $D_6=1$.
+The certificate then states that
+\[
+8(n+1)(n+2)(n+3)(2n+1)(2n+3)(2n+5)\sum_{j=0}^3 p_j(n)\,\tilde g_j(n)\,5(n+j)\,I_2(n+j)
+\]
+is a $\Q[n]$-combination of the nine transfer rows at levels $n,n+1,n+2$.
+Here $\tilde g_j=g_j\prod_{u=1}^3(n+u)^6$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rec}]
+Let $n\ge1$.
+By Proposition~\ref{prop:T}, $a(n+j)=\frac{(3n)!}{(n!)^6}\,g_j(n)\,\ell(n+j)B_j(n)V_n$.
+Multiply \eqref{eq:cert} on the right by $\frac{(3n)!}{(n!)^6}V_n$ to obtain $\sum_j p_j(n)a(n+j)=0$.
+For $n=0$ the identity is checked directly from $a(0),\dots,a(3)=1,90,67950,90291600$:
+\[
+p_0(0),\dots,p_3(0)=21319200000,\ -8344828800,\ -605994480,\ 464130,
+\]
+and $21319200000-8344828800\cdot 90-605994480\cdot 67950+464130\cdot 90291600=0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:bala}}
+
+\subsection{An exact multinomial sum}
+Index the $15$ edges $e=\{i,j\}$ of the complete graph $K_6$.
+For $k=(k_e)\in\N^{15}$ let $\deg_k(v)=\sum_{e\ni v}k_e$ and $M(k)=\bigl(\sum_ek_e\bigr)!/\prod_ek_e!$.
+
+\begin{lemma}\label{lem:edgesum}
+$a(N)=\sum_{k}M(k)$, the sum over all $k\in\N^{15}$ with $\deg_k(v)=N$ for all six vertices $v$.
+\end{lemma}
+\begin{proof}
+A row is an edge.
+Fixing the number $k_e$ of rows of each type $e$, the column-sum condition is $\deg_k\equiv N$.
+The rows can then be ordered in exactly $M(k)$ ways.
+\end{proof}
+
+For such $k$, summing degrees gives $2\sum_ek_e=6N$, so $K:=\sum_ek_e=3N$.
+
+\subsection{Two carries at every relevant level}
+
+\begin{lemma}[Residual graph]\label{lem:residual}
+Let $q\ge1$ and $\rho\in\N^{15}$ with $0\le\rho_e<q$ for all $e$.
+Assume every residual degree $\deg_\rho(v)$ and the total $S=\sum_e\rho_e$ are divisible by $q$, and $\rho\ne0$.
+Then $S\ge 2q$.
+\end{lemma}
+\begin{proof}
+Pick $e_0=\{u,w\}$ with $\rho_{e_0}>0$.
+Then $\deg_\rho(u),\deg_\rho(w)\ge\rho_{e_0}>0$ are multiples of $q$, so both are $\ge q$.
+Because $K_6$ is simple, $e_0$ is the only edge containing both $u$ and $w$.
+Hence $\deg_\rho(u)+\deg_\rho(w)\le S+\rho_{e_0}<S+q$.
+So $2q<S+q$, i.e.\ $S>q$, and $q\mid S$ forces $S\ge 2q$.
+\end{proof}
+
+\begin{lemma}[Valuation bound]\label{lem:val}
+Let $k\in\N^{15}$ have all degrees equal to $N\ge1$.
+Let $p$ be prime, $p^t\mid N$, and let $s\ge 0$ be such that $p^{s+1}\nmid k_e$ for some $e$.
+Then $\val_p M(k)\ge 2(t-s)$.
+In particular, if $s=\min\{\val_p(k_e):k_e>0\}<t$, then $\val_p M(k)\ge2(t-s)$.
+\end{lemma}
+\begin{proof}
+By Legendre's formula,
+\[
+\val_pM(k)=\sum_{i\ge1}c_i,\qquad c_i=\Bigl\lfloor\frac{K}{p^i}\Bigr\rfloor-\sum_e\Bigl\lfloor\frac{k_e}{p^i}\Bigr\rfloor\ge0 .
+\]
+Let $s<i\le t$, $q=p^i$, and $\rho_e=k_e\bmod q$.
+Then $q\mid N$ and $q\mid K=3N$.
+Also $\deg_\rho(v)\equiv\deg_k(v)=N\equiv 0$ and $\sum_e\rho_e\equiv K\equiv0\pmod q$.
+Moreover $\rho\ne0$ because $q\nmid k_e$ for the given $e$.
+Lemma~\ref{lem:residual} gives $\sum_e\rho_e\ge 2q$, hence $c_i=\frac1q\sum_e\rho_e\ge2$.
+Summing over the $t-s$ levels $i=s+1,\dots,t$ gives the bound.
+\end{proof}
+
+\subsection{A unit-ratio lemma}
+For $m\ge0$ let $U_p(m)=\prod_{1\le j\le m,\ p\nmid j}j$.
+Since $(pm)!=U_p(pm)\,p^m\,m!$, for $b\in\N^{15}\setminus\{0\}$ with $B=\sum_e b_e$ we have
+\begin{equation}\label{eq:ratio}
+R_p(b):=\frac{M(pb)}{M(b)}=\frac{U_p(pB)}{\prod_eU_p(pb_e)},
+\end{equation}
+a $p$-adic unit (a rational number with numerator and denominator prime to $p$).
+
+\begin{lemma}\label{lem:unit}
+Let $s=\min\{\val_p(b_e):b_e>0\}$ and $q=p^{s+1}$.
+If $q>2$, then $R_p(b)\equiv1\pmod{p^{2s+2}}$ in $\Z_{(p)}$.
+\end{lemma}
+\begin{proof}
+First, $U_p(qa)\equiv U_p(q)^a\pmod{q^2}$ for all $a\ge0$.
+Indeed, the units $j\in[1,q)$ come in pairs $\{j,q-j\}$ with $j\neq q-j$.
+This is automatic for odd $p$; for $p=2$ and $q\ge4$, the only candidate fixed point $j=q/2$ is even, hence not a unit.
+For every $h\ge0$,
+\[
+(hq+j)(hq+q-j)=j(q-j)+q^2(h^2+h)\equiv j(q-j)\pmod{q^2}.
+\]
+So the product of the units of the block $(hq,hq+q)$ is congruent to $U_p(q)$ modulo $q^2$.
+Multiplying the $a$ blocks gives the claim.
+
+Every $pb_e$ and $pB$ is a multiple of $q$.
+By \eqref{eq:ratio}, $R_p(b)\equiv U_p(q)^{pB/q}/\prod_eU_p(q)^{pb_e/q}=1\pmod{q^2}$, since $\sum_e pb_e=pB$.
+\end{proof}
+
+The excluded case is $p=2$, $s=0$.
+Here $U_2(2a)=1\cdot3\cdots(2a-1)\equiv(-1)^{\lfloor a/2\rfloor}\pmod 4$, because $(4i+1)(4i+3)\equiv-1$.
+Consequently
+\begin{equation}\label{eq:mod4}
+R_2(b)\equiv(-1)^{c_1}\pmod4,\qquad c_1=\Bigl\lfloor\frac B2\Bigr\rfloor-\sum_e\Bigl\lfloor\frac{b_e}2\Bigr\rfloor,
+\end{equation}
+and $c_1$ is the first Legendre carry of $M(b)$.
+
+\subsection{Termwise congruence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bala}]
+Let $N=np^r$ and split the sum of Lemma~\ref{lem:edgesum} into two parts.
+
+\emph{(i) Vectors $k$ not all of whose entries are divisible by $p$.}
+Apply Lemma~\ref{lem:val} with $s=0$ and $t=\val_p(N)\ge r$.
+It gives $\val_pM(k)\ge2t\ge2r$.
+
+\emph{(ii) Vectors $k=pb$.}
+Here $b$ has all degrees $N/p=np^{r-1}$, and $b\mapsto pb$ is a bijection from the index set of $a(np^{r-1})$ onto this part.
+It suffices to show $\val_p\bigl(M(pb)-M(b)\bigr)\ge2r$ for each such $b$.
+Write $M(pb)-M(b)=M(b)\,(R_p(b)-1)$, and let $s$ be as in Lemma~\ref{lem:unit} and $t'=\val_p(np^{r-1})\ge r-1$.
+
+If $p^{s+1}>2$: Lemma~\ref{lem:val} gives $\val_pM(b)\ge 2\max(t'-s,0)\ge 2\max(r-1-s,0)$, and Lemma~\ref{lem:unit} gives $\val_p(R_p(b)-1)\ge 2s+2$.
+The sum is at least $2r$.
+
+If $p=2$ and $s=0$: suppose first that $c_1$ is even.
+Then $\val_2(R_2(b)-1)\ge2$ by \eqref{eq:mod4}, and $\val_2M(b)\ge2(r-1)$ by Lemma~\ref{lem:val}, which is vacuous for $r=1$.
+Now suppose $c_1$ is odd.
+For $r=1$ we have $\val_2 M(b)\ge c_1\ge1$, and $R_2(b)-1$ is even because $R_2(b)$ is odd over odd.
+For $r\ge2$, $2\mid np^{r-1}$, and the proof of Lemma~\ref{lem:val} at level $i=1$ gives $c_1\ge2$, hence $c_1\ge3$.
+The levels $i=2,\dots,t'$ contribute at least $2$ each.
+So $\val_2M(b)\ge3+2(r-2)=2r-1$, and again $\val_2(R_2(b)-1)\ge1$.
+In every case $\val_2(M(2b)-M(b))\ge 2r$.
+
+Summing, $a(np^r)-a(np^{r-1})=\sum_{(i)}M(k)+\sum_b\bigl(M(pb)-M(b)\bigr)\equiv0\pmod{p^{2r}}$.
+Finally, $a(1)=15\cdot 3!=90$: a $3\times 6$ array is an ordered perfect matching of $K_6$.
+Taking $n=r=1$ gives the prime congruence.
+\end{proof}
+
+\section{Computer-assisted steps and how to replay them}\label{sec:cas}
+
+Only Theorem~\ref{thm:rec} uses a computer, and only for exact rational-function algebra.
+Two steps are involved.
+\begin{enumerate}
+\item \emph{Derivation of $T(n)$.} This is the finite reduction of Proposition~\ref{prop:closure}, run symbolically in $n$.
+The script also records the multipliers $\lambda_{k,i}(n)$.
+It re-verifies, with free symbols $M(r,a,b)$, that each row of $T$ plus the stated combination of IBP relations reproduces \eqref{eq:shift} exactly.
+\item \emph{The certificate \eqref{eq:cert}.} The OEIS operator is parsed literally from the OEIS text and substituted, and every entry is cancelled in $\Q(n)$.
+The result is identically zero, not zero at sample points.
+\end{enumerate}
+Both steps are carried out by the checker from the original proof package,
+\[
+\texttt{code/package/hermite\_proof.py},
+\]
+which takes between $3$ and $20$\,s.
+It also cross-checks the original row-counting DP, direct Gaussian moments, and the transfer values for $n\le8$.
+An independent re-implementation (\texttt{cert.py} in the folder \texttt{code/reviewer}) takes about $1$\,s.
+The Lean files are generated by the script
+\[
+\texttt{code/gen\_lean\_certificate.py}.
+\]
+Lean re-checks every certificate with \texttt{linear\_combination}, which reduces to \texttt{ring}.
+
+\section{Independent verification}\label{sec:indep}
+
+All of the following used code written independently of the proof package.
+\begin{itemize}
+\item A symmetry-reduced dynamic program over column deficits computed $a(0),\dots,a(40)$ directly from the definition.
+It agrees with the OEIS b-file ($n\le75$) on this range.
+\item The bridge formula of Lemma~\ref{lem:bridge} was checked exactly against the DP for $n\le40$.
+The transfer system was checked against directly computed mixed moments for $n\le29$.
+The recurrence values agree with exact Gaussian moments at $n=60,100,150,200$.
+\item The operator of Theorem~\ref{thm:rec} has zero residual on the entire b-file window (with $a(0)=1$).
+Extending the sequence with it to $n=2499$, every division is exact.
+\item Theorem~\ref{thm:bala}: $a(p)\equiv90\pmod{p^2}$ for all $367$ primes $p\le2499$.
+The congruence $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ holds in all $7543$ instances $np^r\le2499$, with no failure.
+In $1741$ of those instances it fails modulo $p^{2r+1}$.
+\item The lemmas of Section~6 were checked by brute force.
+For every edge vector with all degrees $N\le8$ (up to $245\,870$ vectors) the multinomial sums reproduce $a(N)$, the bound of Lemma~\ref{lem:val} holds, and the termwise congruence of part~(ii) holds.
+Identity \eqref{eq:ratio} and congruences \eqref{eq:mod4} and Lemma~\ref{lem:unit} hold on $20\,000$ random vectors.
+\end{itemize}
+
+\section{Formalization status}\label{sec:lean}
+
+The Lean~4 library \texttt{P04\_A172572} (Lean v4.33.0, Mathlib) contains the following.
+\begin{itemize}
+\item The literal definition of $a(n)$ as the cardinality of a \texttt{Finset} of $3n\times6$ binary matrices.
+It checks $a(0)=1$ by \texttt{decide} and $a(1)=90$ by \texttt{native\_decide} ($2^{18}$ matrices).
+\item The identification of each binary row with a pair of columns gives the diagonal coefficient of $e_2^{3n}$. Comparing its coefficients with Gaussian moments proves Lemma~\ref{lem:bridge}; grouping the rows by edge multiplicity gives Lemma~\ref{lem:edgesum}.
+\item The functional $\Lf$ on $\Q[X]$, defined by its moments.
+Integration by parts (Lemma~\ref{lem:ibp}) is proved for all polynomials, Lemma~\ref{lem:deriv} for all $n$, and Lemma~\ref{lem:rel} for all $r,a,b$.
+\item The transfer rows of Proposition~\ref{prop:T}, proved from Lemma~\ref{lem:rel} for all $n\ge1$ via the recorded multipliers (by \texttt{linear\_combination}).
+\item The scalar certificate \eqref{eq:cert} in cleared form, and its assembly into Theorem~\ref{thm:rec}, for all $n\ge0$, over $\Z$, in the literal OEIS form.
+\item A fast executable sequence \texttt{aRec}, proved equal to $a$ by induction from the recurrence.
+\item Lemma~\ref{lem:residual}, the Legendre-type bound of Lemma~\ref{lem:val}, the exact unit-product identity \eqref{eq:ratio} and the block congruence modulo $p^{2s+2}$ for $p^{s+1}>2$.
+\item Both supercongruences of Theorem~\ref{thm:bala}, including the exceptional block of width two and the sum over scaled edge multiplicities. The library also evaluates all instances with $np^r\le60$ using \texttt{aRec}.
+\end{itemize}
+The proofs of Theorems~\ref{thm:rec} and~\ref{thm:bala} are complete in Lean. The axiom report is in \texttt{lean/AUDIT.md}.
+
+\section{Prior art and attribution}
+
+The sequence is due to R.~H.~Hardin \cite{oeis572}.
+D-finiteness and the guessed recurrence are due to Kauers and Koutschan \cite{KK23} and Koutschan (OEIS entry, 2023).
+The supercongruence conjectures are due to P.~Bala (OEIS entry, 2024), and the asymptotic conjecture to V.~Kotesovec (OEIS entry, 2023).
+Writing counts of regular multigraphs as Gaussian (Wick) moments of Hermite polynomials is classical.
+The specific moment closure and certificate here appear to be new.
+As of November 28, 2026, the OEIS entry still lists all of these statements as conjectures, and we found no earlier proof.
+This is not a claim of priority.
+
+\section*{Acknowledgements and disclosure}
+The proofs in this note were generated with AI assistance (GPT-6-Pro).
+They were independently checked with Claude, including an independent re-implementation of all computations and the Lean formalization described above.
+The author list is a placeholder.
+
+\input{appendix}
+
+\begin{thebibliography}{9}
+\bibitem{KK23}
+M.~Kauers and C.~Koutschan, \emph{Some D-finite and some possibly D-finite sequences in the OEIS}, arXiv:2303.02793 [cs.SC], 2023; J.\ Integer Seq.\ \textbf{26} (2023).
+\bibitem{oeis572}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A172572, \url{https://oeis.org/A172572}.
+\bibitem{oeis671}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A172671, \url{https://oeis.org/A172671}.
+\bibitem{Spitzer}
+F.~Spitzer, \emph{Principles of Random Walk}, 2nd ed., Graduate Texts in Mathematics 34, Springer, 1976.
+\end{thebibliography}
+
+\end{document}

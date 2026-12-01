@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "runtime_seconds": 53.243,
+  "arithmetic": "exact Q(t,y), no modular evidence used in final verification",
+  "component": "22",
+  "checks": [
+    "normalized spectral pair resultant",
+    "normalized color discriminant",
+    "full Mellin Jacobian",
+    "six elliptic connection identities",
+    "original amplitude X-degree reduction",
+    "initial y exact reduction",
+    "six derivative/Hermite identities",
+    "final polynomial differential operator relation"
+  ],
+  "differential_order": 6,
+  "coefficient_degrees": [
+    55,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "certificate_functions": 311,
+  "scope": "spectral component only; full sequence requires trace bridge and common recurrence"
+}

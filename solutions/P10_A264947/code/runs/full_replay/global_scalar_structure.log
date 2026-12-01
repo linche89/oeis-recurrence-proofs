@@ -1,0 +1,3 @@
+PASS exact small expansions, varying shifts, and repeated nonzero Gram eigenvalues
+PASS input reconstruction, exact modular rank witness, cleared-state identity 5.089
+ALL GLOBAL REPLAY CHECKS PASS 5.089092

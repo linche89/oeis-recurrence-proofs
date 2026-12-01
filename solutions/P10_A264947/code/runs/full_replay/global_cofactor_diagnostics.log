@@ -1,0 +1,8 @@
+PASS exact small expansions, varying shifts, and repeated nonzero Gram eigenvalues
+PASS input reconstruction, exact modular rank witness, cleared-state identity 6.06
+PASS both finite-definition branches 1 through 417 epsilon10 nonzero False 7.859
+PASS both finite-definition branches 2 through 418 epsilon10 nonzero True 10.143
+PASS both finite-definition branches 7 through 423 epsilon10 nonzero True 12.534
+PASS both finite-definition branches 31 through 447 epsilon10 nonzero True 14.856
+PASS both finite-definition branches 100 through 516 epsilon10 nonzero True 17.152
+ALL GLOBAL REPLAY CHECKS PASS 17.152097

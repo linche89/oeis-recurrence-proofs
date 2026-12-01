@@ -1,0 +1,92 @@
+\subsection{An independent finite-window certificate}\label{subsec:actual41-window}
+
+Write \(P=\sum_{j=0}^{41}p_j(n)S^j\) for the supplied integer operator of degree
+\(844\). Exact right division shows that \(P\) annihilates the type-\(4\) and
+geometric components. We prove that \(P a=0\) everywhere from an independently
+computed prefix, using the original recurrences of types \(22,31,211\).
+
+Use the full \(12\)-dimensional type-\(22\) state. In types \(31,211\) impose
+the first Euler prolongation on the original states, and in type \(211\) also
+the fifth. Clearing their Euler denominators shows that the first residual
+satisfies a constant-coefficient recurrence of order \(233,122\), respectively,
+and the fifth residual one of order \(3\); all have nonzero endpoints.
+Thus one full window of each residual imposes all its shifts. At \(n=4\)
+these restrictions have ranks \(233,125\) in the original dimensions
+\(253,145\), by unit minors. The restrictions propagate in both directions
+under the original invertible transitions for \(n\ge4\). The actual periods
+belong to the resulting spaces of dimensions \(12,20,20\). Let \(q\le52\)
+be the generic rank over \(\Q(n)\) of the residual observations on their
+direct sum. The first \(q\) consecutive observations are independent, since
+a first dependence persists under all subsequent shifts.
+
+Take width \(w=41+52=93\). In the three blocks the polynomial row modules
+of relations on these windows have ranks \(w-12,w-20,w-20\), and admit
+bases with respective row-degree sums at most
+\[
+        6w-24,\qquad 16w-87,\qquad 9w-43.
+\]
+For type \(22\), the \(w-12\) shifted rows of degree \(54\) have an adjacent
+divisor of degree \(48\), giving \(54(w-12)-48(w-13)\).
+For the other blocks let \(e=16,9\) be the respective original Euler orders.
+At Euler order \(e+s\), use the original row and its first \(s\) derivatives
+in \(\theta\). Replacing the positive-order rows by prolongations divides
+their maximal minors by \(g^s\), where \(\deg g=233,122\), respectively.
+In type \(211\), starting at derivative five, a further factor
+\((t+1/3)^3\) is available in each diagonal coefficient: the first and
+fifth prolongations have coprime denominators, so a polynomial B\'ezout
+combination gives their product as denominator of that coefficient.
+The sums of the reduced \(t\)-row degrees are consequently bounded by
+\(20(s+1)+c\), with \(c=233,137\); for the latter the bound is
+\(145(s+1)-122s-3(s-4)\) for \(s\ge5\).
+These are polynomial operations on the imposed Euler rows. If the first
+row was constructed using a pivot \(u\) modulo \(g\), its residual is
+\(u(S^{-1})\) times the normalized residual on original solutions;
+the latter is killed by \(g(S^{-1})\), and \(\gcd(u,g)=1\).
+Row reduction gives at least \((w-20)(s+1)-c\) independent rows of
+\(t\)-degree \(<w\). Mellin conversion preserves their independence in the
+width-\(w\), degree-\((e+s)\) rectangle. For large \(s\), the dimension
+of this rectangle in a row-reduced relation module is
+\((w-20)(e+s+1)-\sum\delta_i\). Comparison gives
+\(\sum\delta_i\le e(w-20)+c\).
+
+Stack the three window bases in diagonal blocks and append the first \(q\)
+shifts of \(P\), each acting on the sum. A full-row-rank minor is nonzero
+over \(\Q(n)\). Put \(G=\gcd(p_0(n),p_{41}(n+1))\) up to a nonzero constant.
+Exact division gives \(\deg G=815\). In the padded rows
+\((p_0(n),\ldots,p_{41}(n),0)\) and \((0,p_0(n+1),\ldots,p_{41}(n+1))\),
+column \(1\) of the first row is a unit modulo \(G\), and every
+two-column minor using it vanishes modulo \(G\). For each adjacent pair
+one may therefore subtract a polynomial multiple of the preceding row
+and divide by the shifted \(G\). Working downwards divides every mixed
+maximal minor by the product of the \(q-1\) shifted factors when \(q>0\).
+The resulting nonzero minor has degree at most
+\[
+ (31w-154)+844q-815(q-1)\ \le\ 5052 .
+\]
+For \(q=0\) the residual vanishes generically. Otherwise some
+\(n_0\in[4,5056]\) avoids the zeros of this minor. Every required
+\(G\)-value is nonzero there because \(p_{41}\) is nonzero at
+\(4,\ldots,5107\).
+
+At all \(5053\) possible origins the first \(20\) outputs of each restricted
+block have rank \(20\) modulo \(998244353\), using the unit-minor kernels
+at \(4\) and regular original transitions. This proves the same ranks over
+\(\Q\). Thus at \(n_0\) each true window image fills the kernel of its
+polynomial relation basis. The first \(q\) residual rows attain rank \(q\)
+on the restricted states there. Appending any future observation cannot
+increase it: in the original state coordinates, append the restriction
+rows as well; the larger minors vanish generically, and all entries are
+regular at \(n_0\). Consequently \(q\) consecutive zero residuals there
+imply vanishing forever.
+
+The archive reconstructs \(a(0),\dots,a(5650)\) from independently
+propagated residues at \(1199\) primes. At each prime, exact count seeds
+and a checked observation minor determine the actual scalar output of
+the regular original system. The product has \(37129\) bits and exceeds
+\((4\cdot3^{n-1})^4/24\) throughout the positive range, so the least
+nonnegative residues are the integer counts. Direct substitution gives
+\(Pa(n)=0\) for \(0\le n\le5609\), covering the required range through
+\(n_0+q-1\le5107\). Together with the tail just proved this covers every
+positive index. The computations are replayed by
+\texttt{verify\_compact\_prefix\_windows.py} and
+\texttt{verify\_actual41\_exact\_prefix.py}.

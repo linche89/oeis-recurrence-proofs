@@ -1,0 +1,120 @@
+\subsection{An order bound from the specific periods}\label{sec:periodorder}
+The two large shift orders in Table~\ref{tab:components} arise from the
+degrees in \(t\) of differential telescopers. A rational left multiple
+in the differential variable can reduce this degree before the Mellin
+step. The construction uses the defining integrals of the component
+periods. The shift recurrences in the table also admit other initial states.
+
+Write \(\theta=t\,d/dt\). For each of types \(31,211\), start with the
+certified differential telescoper \(\sum_{k,m}p_{k,m}t^m\partial_t^k\)
+and let \(l=\min_{p_{k,m}\ne0}(m-k)\). Its polynomial Euler form is
+\[
+ A=\sum_{k,m}p_{k,m}\,t^{m-k-l}
+       \theta(\theta-1)\cdots(\theta-k+1)
+   =\sum_{i=0}^d a_i(t)\theta^i .
+\]
+This uses \(t^k\partial_t^k=\theta(\theta-1)\cdots(\theta-k+1)\);
+the factor \(t^{-l}\) is regular on the chosen cycle. Normalize the
+\(a_i\) by their common factor in \(\Q[t]\). Here their polynomial
+gcd is already constant. In the coefficient row of \(\theta A\) the
+\(i\)-th entry is \(b_i=t a'_i+a_{i-1}\), with missing entries zero.
+Let \(g\) be the monic gcd of the two-by-two minors
+\(a_i b_j-a_j b_i\), padding both rows through column \(d+1\).
+The exact integer-polynomial computation gives
+\[
+\begin{array}{c|rrr|rr}
+ \text{type} & d & m=\max_i\deg_t a_i & e=\deg g
+   & m-e & d+e\\ \hline
+ 31  &16&253&233&20&249\\
+ 211 & 9&145&122&23&131
+\end{array}
+\]
+The verifier first reproduces all coefficients of the two tabulated
+Mellin recurrences from the Euler rows. It then computes the gcds over
+the integers. Neither vanishes at zero. Up to scalar, the
+type-\(31\) gcd has factors \((t-1)^2\) and an irreducible polynomial
+of degree \(231\); the type-\(211\) gcd has factors \(3t-2\) and an
+irreducible polynomial of degree \(121\). Since the \(a_i\) generate the unit ideal,
+choose \(u_i\in\Q[t]\) with \(\sum_i u_i a_i=1\).
+Then \(c=\sum_i u_i b_i\bmod g\) satisfies \(b_i\equiv c a_i\bmod g\)
+for every \(i\), including repeated factors of \(g\). It follows that
+\[
+                    B=g^{-1}(\theta-c)A
+\]
+has polynomial Euler coefficients.
+
+For any \(s\ge1\), the \(s+1\) coefficient rows of
+\(A,\theta A,\ldots,\theta^s A\) are independent over \(\Q(t)\),
+by their distinct Euler orders. Each entry has \(t\)-degree at most
+\(m\), since \(t\,d/dt\) preserves that degree bound. Replace these rows
+by those of \(A,B,\theta B,\ldots,\theta^{s-1}B\). The change is triangular
+over \(\Q(t)\), with diagonal \(1,g^{-1},\ldots,g^{-1}\), including when
+the derivatives act on \(g^{-1}\). The new rows are polynomial. Every
+nonzero maximal minor therefore has degree at most \((s+1)m-se\).
+Polynomial row reduction preserves the degrees of maximal minors:
+it changes them by a common nonzero constant. In a row-reduced basis
+the leading row coefficient vectors are linearly independent, so at
+least one maximal minor attains the sum of the row degrees. Thus some
+nonzero polynomial combination in this module has \(t\)-degree at most
+\(\lfloor m-se/(s+1)\rfloor\) and Euler order at most \(d+s\).
+Taking \(s=e\) gives the last two columns of the table.
+
+All these rows are rational differential left multiples of the certified
+operator. Differentiation in \(t\) and multiplication by a function of
+\(t\) preserve relative exactness. Include the norms of the additional
+denominators in the finite avoidance set defining the common admissible
+torus of Section~\ref{sec:spectral}. Both base variables are nonconstant
+on their respective root covers, hence these norms are nonzero. The
+weight of the torus can still be chosen
+in the ordered chamber, since only finitely many hyperplanes are excluded.
+The Mellin identity~\eqref{eq:theta}
+then gives nonzero polynomial recurrences of shift orders at most \(20,23\)
+and coefficient degrees at most \(249,131\) for the two periods. Indeed,
+for each power \(t^j\) its coefficient polynomial in \(\theta\) is
+evaluated at \(n-j\); a nonzero such polynomial remains nonzero. Translating
+the shifts gives forward recurrences valid for all \(n\ge1\).
+Under Mellin integration, multiplication by \(f(t)\) acts as
+\(f(S^{-1})\). A denominator in the base variable thus accounts for
+a shift operator when it is cleared. Its cancellation on the period
+follows from relative exactness on the chosen cycle.
+
+Use these two operators together with the type-\(4,22,1111\) operators
+of orders \(5,12,1\). Their shift LCLM over \(\Q(n)\) has order at most
+\(5+20+12+23+1=61\). Clearing the denominators of its five left
+multipliers gives a nonzero integer-polynomial recurrence of this order
+or smaller for the sum at \emph{every} \(n\ge1\). The individual degree
+bounds in the table apply to the component recurrences.
+
+To sharpen the scalar order bound, write \(L_*=U M_a\) in \(\Q(n)[S]\),
+where \(M_a\) is the monic minimal annihilator of the sequence germ and
+\(\operatorname{ord} L_*=406\) by the generic observation rank. As in the
+height argument below, write \(T_V\) for the top shift symbol of an operator
+\(V\), taking leading Laurent coefficients at \(n=\infty\) for rational
+coefficients. It satisfies \(T_{UV}=T_U T_V\) and
+\(\deg_z T_V\le\operatorname{ord}V\). The top symbols of the original
+type-\(31\) and type-\(211\) \emph{shift} operators have irreducible
+factors over \(\Q\) of degrees \(231\) and \(121\), respectively.
+The certificate extracts their primitive representatives and verifies
+degree-preserving irreducibility modulo \(263\) and \(739\), respectively.
+Both factors divide \(T_{L_*}\) because \(L_*\) is a common left multiple.
+Since \(\deg T_{M_a}\le61\), both divide \(T_U\). They are coprime,
+so \(\operatorname{ord}U\ge231+121=352\). It follows that
+\[
+             \operatorname{ord}M_a=406-\operatorname{ord}U\le54 .
+\]
+After clearing denominators, a polynomial representative annihilates the
+sequence on a tail. Multiplying by a polynomial vanishing at the finitely
+many exceptional positive indices gives a recurrence of unchanged order
+valid at every \(n\ge1\). This proves Theorem~\ref{thm:periodorder};
+the exact order within this bound remains open.
+
+There are also two fully expanded checks using just the first prolongation.
+For a chosen divisor \(f\) of \(g\), put \(h=\lfloor\deg(f)/2\rfloor\).
+The congruence \(u c+v=0\bmod f\) has a nonzero solution
+\(\deg u,\deg v\le h\) by counting coefficients, and \(u\ne0\).
+The archive supplies such multipliers and all forward-shift coefficients
+of the Mellin transforms of \((u\theta+v)A/f\). It uses \(f=g\) for
+type \(31\) and the degree-\(121\) factor for type \(211\).
+The respective bidegrees (shift order, coefficient degree) are \((136,17)\)
+and \((84,10)\). These two integer tables alone give the independent scalar
+order bound \(5+136+12+84+1=238\).

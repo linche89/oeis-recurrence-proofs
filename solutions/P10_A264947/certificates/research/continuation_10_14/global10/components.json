@@ -1,0 +1,9 @@
+{
+  "components": [
+    {"label":"4","file":"../recurrence10/orbit4_recurrence_order5.json"},
+    {"label":"31","file":"../spectral31/orbit31_recurrence_order253.json"},
+    {"label":"22","file":"../spectral22/orbit22_recurrence_order12.json"},
+    {"label":"211","file":"../combinatorics10/orbit211_recurrence_order145.json"},
+    {"label":"1111","order":1,"degree":0,"coefficients":[[3],[1]],"status":"proved geometric spectral component"}
+  ]
+}

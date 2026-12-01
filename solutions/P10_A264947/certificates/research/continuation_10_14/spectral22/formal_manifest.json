@@ -1,0 +1,102 @@
+{
+  "scope": "proved type-22 spectral component only; full A264947 recurrence needs the five-component assembly",
+  "preferred_recurrence": "orbit22_recurrence_order12.json",
+  "order": 12,
+  "degree": 54,
+  "valid_n": "n >= 1",
+  "base_formal_replay_seconds": 51.809,
+  "optimized_frozen_replay_seconds": 97.538,
+  "candidate_or_modular_files_required": false,
+  "files": [
+    {
+      "file": "proof22.md",
+      "bytes": 12282,
+      "sha256": "2d5e63c2701e55551bf7c0148bfdb5a63a1a0d8d7407ed59203dd05bb9bc9195"
+    },
+    {
+      "file": "connection22.json",
+      "bytes": 19427,
+      "sha256": "c6252bae02d47be421fff9b51f73035521fe826e643db138d88ae067e5a40c51"
+    },
+    {
+      "file": "orbit22_operator.json",
+      "bytes": 18712,
+      "sha256": "ef516b51a472eebb8b813aa42df0ca222a4ccdbace751ed32e1ee4c860c7fa24"
+    },
+    {
+      "file": "orbit22_certificate.json",
+      "bytes": 571846,
+      "sha256": "c9ba83bed0d3916faba653627dc39399b7e0b2d59af8b75bb74efc4d57821a72"
+    },
+    {
+      "file": "orbit22_small_54_12.json",
+      "bytes": 45240,
+      "sha256": "8c856b2bb82c0d62305b0d26c677f88496e4766e47d950271bd495bd6c199c9f"
+    },
+    {
+      "file": "orbit22_small_54_12_multiplier.json",
+      "bytes": 54725235,
+      "sha256": "738ba3830a82266588596d42eb752d25531bd37621d4b93961a9692ef2d65a5e"
+    },
+    {
+      "file": "orbit22_recurrence_order12.json",
+      "bytes": 57496,
+      "sha256": "330ca1845d5d51f5f261f36d6100fccded06dcea44beaeab012e533b7931cbae"
+    },
+    {
+      "file": "optimized_verification22.json",
+      "bytes": 6226,
+      "sha256": "f785470cdedc473ef6a0e323097a6b954afa4c7670ca4d5d3417fa71750c3146"
+    },
+    {
+      "file": "verify_orbit22.py",
+      "bytes": 4909,
+      "sha256": "d23fc2682c81d3dc651dc3ff678285262ab1ac22171fa57bc312dd39ca4b28a3"
+    },
+    {
+      "file": "verify_optimized22.py",
+      "bytes": 4078,
+      "sha256": "68529c2b0cf46057b8667f272912aa36768321090355351855a471a931a2700a"
+    },
+    {
+      "file": "formal_replay22.log",
+      "bytes": 608,
+      "sha256": "bd04f4314162efdb9136bcbcc22ddc55e6da6070d1c9dad699c28d3110e6ef27"
+    },
+    {
+      "file": "optimized_replay22.log",
+      "bytes": 494,
+      "sha256": "813589c50f0cc012998058c2430f25cb2c7be1cf3dd50032f3eef5f52d5ba824"
+    },
+    {
+      "file": "optimized_replay22.json",
+      "bytes": 843,
+      "sha256": "216299498afe5f424bdfded732ad940d02682f8df6d73e50214adb641e6bb071"
+    },
+    {
+      "file": "verification22.json",
+      "bytes": 737,
+      "sha256": "5b34b6e38c205a8f69d0c9d7d70de92c904e8d88ffed951a655391e8adce1dc5"
+    },
+    {
+      "file": "integer_poly_fast.py",
+      "bytes": 2278,
+      "sha256": "3cd999b75ddf1959d815ca9bb79edb8edacd310462957a35dd0f25f5b0332b0a"
+    },
+    {
+      "file": "integer_poly_fast.cpp",
+      "bytes": 1731,
+      "sha256": "9a307ea693ec0d15c9c1fcdf13f54700946f02ab67c7ec87c00804e17f9050fd"
+    },
+    {
+      "file": "prove_small_operator_pseudodiv.py",
+      "bytes": 4533,
+      "sha256": "cf3736804da3b580c601798cb4d78380822d9a35bb8dac6a18ccb828266a952f"
+    },
+    {
+      "file": "FORMAL_MANIFEST.md",
+      "bytes": 4229,
+      "sha256": "7f635237db7a0bb065d6b104314f401495a629966269cad7d637372f60c2a8bd"
+    }
+  ]
+}

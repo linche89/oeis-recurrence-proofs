@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "prime": 1000000007,
+  "rows": 961,
+  "order": 30,
+  "degree": 30,
+  "first_index": 1,
+  "last_index": 961,
+  "determinant": 414167727,
+  "terms_sha256": "663e1bbf2fcc85da33437ef755b140dacb5a2c11f1cb07116274fb71be4aab20",
+  "arithmetic": "independent numpy int64 elimination, products < p^2 < 2^63",
+  "seconds": 3.007
+}

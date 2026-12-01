@@ -1,0 +1,3 @@
+# Store every file byte-for-byte. Certificates are covered by SHA256SUMS files,
+# so line-ending conversion must never touch them.
+* -text

@@ -1,0 +1,26 @@
+VERIFY 211
+k=20 maxdeg=332 maxbits=1866 seconds=0.0350122
+k=40 maxdeg=712 maxbits=4143 seconds=0.283282
+k=60 maxdeg=1092 maxbits=6653 seconds=1.01469
+k=80 maxdeg=1472 maxbits=9314 seconds=2.59078
+k=100 maxdeg=1852 maxbits=12088 seconds=5.41154
+k=120 maxdeg=2232 maxbits=14948 seconds=9.62953
+k=140 maxdeg=2612 maxbits=17861 seconds=15.7086
+k=145 maxdeg=2688 maxbits=18441 seconds=17.5127
+PASS exact common-factor inclusion: L order=145, G order=4, integer coefficient remainders all zero; maxdeg=2688, maxbits=18441
+VERIFY 31
+k=20 maxdeg=339 maxbits=2304 seconds=0.0430099
+k=40 maxdeg=719 maxbits=4624 seconds=0.369609
+k=60 maxdeg=1099 maxbits=7159 seconds=1.38238
+k=80 maxdeg=1479 maxbits=9844 seconds=3.54778
+k=100 maxdeg=1859 maxbits=12646 seconds=7.42146
+k=120 maxdeg=2239 maxbits=15540 seconds=13.3657
+k=140 maxdeg=2619 maxbits=18508 seconds=21.8045
+k=160 maxdeg=2999 maxbits=21541 seconds=33.1322
+k=180 maxdeg=3379 maxbits=24629 seconds=50.6118
+k=200 maxdeg=3759 maxbits=27754 seconds=73.3359
+k=220 maxdeg=4139 maxbits=30917 seconds=100.142
+k=240 maxdeg=4519 maxbits=34095 seconds=128.262
+k=253 maxdeg=4747 maxbits=36011 seconds=149.115
+PASS exact common-factor inclusion: L order=253, G order=4, integer coefficient remainders all zero; maxdeg=4747, maxbits=36011
+ALL EXACT COMMON FACTOR CHECKS PASS 166.78671789169312

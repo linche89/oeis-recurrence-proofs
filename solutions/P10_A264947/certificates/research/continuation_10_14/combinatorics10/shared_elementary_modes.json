@@ -1,0 +1,47 @@
+{
+  "status": "exact integer polynomial identities passed",
+  "convention": "lambda**n * sum polynomial[k]*n**k",
+  "sources": {
+    "G": "combinatorics10/common_22_211_order4.json",
+    "22": "spectral22/orbit22_recurrence_order12.json",
+    "211": "combinatorics10/orbit211_recurrence_order145.json",
+    "31": "spectral31/orbit31_recurrence_order253.json"
+  },
+  "modes": [
+    {
+      "lambda": 3,
+      "polynomial": [
+        1
+      ],
+      "components": [
+        "G",
+        "22",
+        "211"
+      ]
+    },
+    {
+      "lambda": -3,
+      "polynomial": [
+        1
+      ],
+      "components": [
+        "211"
+      ]
+    },
+    {
+      "lambda": 1,
+      "polynomial": [
+        45,
+        29,
+        36,
+        16
+      ],
+      "components": [
+        "G",
+        "22",
+        "211",
+        "31"
+      ]
+    }
+  ]
+}

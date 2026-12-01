@@ -1,0 +1,31 @@
+'P04_A172572.main_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.a_eq_coeff_esymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.a_eq_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.a_eq_edgeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.recurrence_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.transfer2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.scalar_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.L_ibp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.a_one' depends on axioms: [propext, Classical.choice, Quot.sound, a_one._native.native_decide.ax_1_1]
+'P04_A172572.a_eq_aRec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.edgeSum_supercongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.edgeSum_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.unitBlock_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.two_extra_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.val_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.oddProd_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.bala_checked_aRec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bala_checked_aRec._native.native_decide.ax_1_1]
+'P04_A172572.bala_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ bala_checked_aRec._native.native_decide.ax_1_1]
+'P04_A172572.bala_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.bala_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P04_A172572.first_values' depends on axioms: [propext, first_values._native.native_decide.ax_1_1]
+'P04_A172572.main_supercongruence' depends on axioms: [propext, Classical.choice, Quot.sound]

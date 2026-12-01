@@ -1,0 +1,11 @@
+PASS normalized spectral pair, discriminant and full Mellin Jacobian 0.128
+PASS all six original elliptic connection identities 6.811
+PASS original amplitude and initial exact reduction 13.869
+PASS exact derivative / Hermite identity 0 14.64
+PASS exact derivative / Hermite identity 1 16.054
+PASS exact derivative / Hermite identity 2 18.094
+PASS exact derivative / Hermite identity 3 21.165
+PASS exact derivative / Hermite identity 4 25.939
+PASS exact derivative / Hermite identity 5 33.132
+PASS final exact polynomial operator relation 34.933
+ALL EXACT CHECKS PASS; component order 6, t-degree 64 34.933

@@ -1,0 +1,15 @@
+VERIFY 22
+k=12 maxdeg=150 maxbits=642 seconds=0.0046269
+PASS exact common-factor inclusion: L order=12, G order=4, integer coefficient remainders all zero; maxdeg=150, maxbits=642
+VERIFY 211
+k=20 maxdeg=213 maxbits=1331 seconds=0.011918
+k=40 maxdeg=453 maxbits=2884 seconds=0.0926712
+k=60 maxdeg=693 maxbits=4599 seconds=0.321319
+k=80 maxdeg=933 maxbits=6414 seconds=0.79091
+k=100 maxdeg=1173 maxbits=8301 seconds=1.5799
+k=120 maxdeg=1413 maxbits=10237 seconds=2.7815
+k=140 maxdeg=1653 maxbits=12205 seconds=4.54878
+k=145 maxdeg=1701 maxbits=12592 seconds=5.06694
+PASS exact common-factor inclusion: L order=145, G order=4, integer coefficient remainders all zero; maxdeg=1701, maxbits=12592
+ALL EXACT COMMON FACTOR CHECKS PASS 5.158324718475342
+ALL ELEMENTARY SHARED MODE CHECKS PASS

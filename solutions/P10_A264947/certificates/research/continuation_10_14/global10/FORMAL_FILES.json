@@ -1,0 +1,109 @@
+{
+  "status": "formal squarefree-characteristic scalar recurrence construction; exact components, all-index algebraic proof, and separately labeled diagnostics",
+  "primary_proof": "../root/squarefree_global_recurrence10.md",
+  "primary_specification": "recurrence_spec.json",
+  "expanded_full_scalar_coefficients": false,
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 3356,
+      "sha256": "70d491961b664118b32d9a4f166b982f9d3ec8d368340be5c172bda96731b1e5"
+    },
+    {
+      "file": "combine.py",
+      "bytes": 16258,
+      "sha256": "0799286d9af26ab258a9bb499accb8119c18366281f1bba4b73d7d5ab53e83e7"
+    },
+    {
+      "file": "components.json",
+      "bytes": 448,
+      "sha256": "a549bd12f5718443a56321806cd7d2bb9a1ce0596f213c46c19c6fd6a1410915"
+    },
+    {
+      "file": "build_final.py",
+      "bytes": 4033,
+      "sha256": "eeac75fbce893ae6a8f06c2db19d3606c0cf8c25780a4edc716081e5874548c3"
+    },
+    {
+      "file": "recurrence_spec.json",
+      "bytes": 1199826,
+      "sha256": "87e0290e36b3933add199fff06771b01e81f83c05a232673bce4aa647e099d85"
+    },
+    {
+      "file": "verify_global.py",
+      "bytes": 8053,
+      "sha256": "8cc34c958f86c8ce10e56523d598f8b365cc3ec5aeea86bd87fd8bac678580df"
+    },
+    {
+      "file": "symbolic_coefficients.py",
+      "bytes": 3940,
+      "sha256": "d0c0d5bfe3397f59ac6fa01fca20a709c5ca4c7e320832525bef48e1b41cdc71"
+    },
+    {
+      "file": "verification.json",
+      "bytes": 49465,
+      "sha256": "f99425ddbb27ce0185b507a03b678eb6bb4ed48dd4ab2d676bddb9d5c69d7e5a"
+    },
+    {
+      "file": "kernel_certificate.py",
+      "bytes": 10633,
+      "sha256": "3c76f2a1cc68b28cfc035a4143f678b1bdec2bd533eddedd8dd1bee4be8fd479"
+    },
+    {
+      "file": "kernel_inputs.json",
+      "bytes": 458,
+      "sha256": "1812c972022f39589de103ac31b98ace27e3c48c01ea4777feb889aa169e4bee"
+    },
+    {
+      "file": "kernel_certificate.json",
+      "bytes": 17692,
+      "sha256": "99608246e08c6aa7b9eb8d40deeadb550bdc0b89ef838ae37815856d115a8f2e"
+    },
+    {
+      "file": "common_211_31_order4.json",
+      "bytes": 2706,
+      "sha256": "1f5c3fe75dc562c1d84328da3da9840579d1741bece50473804f34504c0893a2"
+    },
+    {
+      "file": "common_211_31_verification.json",
+      "bytes": 3596,
+      "sha256": "9d95e215d385bf10d84138ae9bbe13a0d1b363828e433717d0eeae40a7bca665"
+    },
+    {
+      "file": "common_211_31_proof.md",
+      "bytes": 2781,
+      "sha256": "96d8dbf515013cf72f92e403fac592fa1e5a4e8f87a7099bf0ba0063a9f88e8a"
+    },
+    {
+      "file": "verify_common21131.py",
+      "bytes": 2835,
+      "sha256": "57ba2f1b1550f8613aade5450c6499d3c99d250b7e1e9717611ba21d293eb9dd"
+    },
+    {
+      "file": "proof.md",
+      "bytes": 8998,
+      "sha256": "8f2dc6659f88d9376e7807a65306c615cb3b66a787681a4da7100214be7feb56"
+    },
+    {
+      "file": "independent_audit_generating14.md",
+      "bytes": 4879,
+      "sha256": "f2b7478400c3583b430ba6f83cbfa702006b805ad645c79e6786192d8a5ad11e"
+    },
+    {
+      "file": "orbit31_verifier_audit.md",
+      "bytes": 3233,
+      "sha256": "458eb1c5f7fa453b342a10c76fd7bc6395b2c48b3297456c23f274b6cafe53bc"
+    },
+    {
+      "file": "rank_witness_n7.json",
+      "bytes": 9166,
+      "sha256": "d42fbd56a396ca5d05827a88188778c463ce058c43242fd0764eb186231ad051"
+    },
+    {
+      "file": "checks_extra.json",
+      "bytes": 4220,
+      "sha256": "0ce96b6ee70a96e22d4d5e623c293445ba96261ec60040d95162f07088bbb81b"
+    }
+  ],
+  "excluded": "discovery samples, CRT inputs, unproved collective-mode attempts, temporary binaries, and partial specifications"
+}

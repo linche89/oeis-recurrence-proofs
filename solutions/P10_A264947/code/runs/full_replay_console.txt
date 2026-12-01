@@ -1,0 +1,59 @@
+PACKAGE FILE AUDIT PASS {"required_files": 56, "python_files_parsed": 24, "component_manifest_hashes": "PASS", "lower_bound_table_hashes": "PASS"}
+RUN type4_base [identity]
+  C:\Python313\python.exe research/continuation_10_14/recurrence10/verify_orbit4.py
+PASS type4_base (27.147s)
+RUN type4_optimized [identity]
+  C:\Python313\python.exe research/continuation_10_14/recurrence10/verify_small_operator_fractionfree.py orbit4 24 5
+PASS type4_optimized (1.36s)
+RUN type22_base [identity]
+  C:\Python313\python.exe research/continuation_10_14/spectral22/verify_orbit22.py
+PASS type22_base (35.373s)
+RUN type22_optimized [identity]
+  C:\Python313\python.exe research/continuation_10_14/spectral22/verify_optimized22.py
+PASS type22_optimized (68.145s)
+RUN type31_base [identity]
+  C:\Python313\python.exe research/continuation_10_14/spectral31/verify_orbit31.py
+PASS type31_base (83.575s)
+RUN type31_mellin [identity]
+  C:\Python313\python.exe research/continuation_10_14/spectral31/mellin31.py
+PASS type31_mellin (0.53s)
+RUN type211_base [identity]
+  C:\Python313\python.exe research/continuation_10_14/combinatorics10/verify_orbit211.py
+PASS type211_base (66.945s)
+RUN type211_mellin [identity]
+  C:\Python313\python.exe research/continuation_10_14/combinatorics10/build_base_recurrence.py
+PASS type211_mellin (4.27s)
+RUN shared_22_211 [identity]
+  C:\Python313\python.exe research/continuation_10_14/combinatorics10/verify_common_factor.py
+PASS shared_22_211 (5.798s)
+RUN minor_numpy [lower_bound]
+  C:\Python313\python.exe research/continuation_10_14/root/verify_minor10.py
+PASS minor_numpy (2.716s)
+RUN minor_numpy_36_37 [lower_bound]
+  C:\Python313\python.exe research/continuation_10_14/root/verify_minor10.py --terms research/continuation_10_14/combinatorics10/terms_mod_65521_extended.txt --prime 65521 --order 36 --degree 37 --expected 41887
+PASS minor_numpy_36_37 (8.828s)
+RUN minor_numpy_37_36 [lower_bound]
+  C:\Python313\python.exe research/continuation_10_14/root/verify_minor10.py --terms research/continuation_10_14/combinatorics10/terms_mod_65521_extended.txt --prime 65521 --order 37 --degree 36 --expected 33019
+PASS minor_numpy_37_36 (8.247s)
+RUN minor_cpp [lower_bound]
+  <TEMP>\p10_replay_w3rfblxo\wrap\g++.BAT -O3 -std=c++17 <TEMP>\oeis_10_14_replay_6ww8qqhk\package\research\continuation_10_14\combinatorics10\rank_minor.cpp -o <TEMP>\oeis_10_14_replay_6ww8qqhk\package\rank_minor_runtime
+PASS minor_cpp (2.453s)
+RUN counting_prefix [diagnostic]
+  <TEMP>\p10_replay_w3rfblxo\wrap\g++.BAT -O3 -std=c++17 -fopenmp <TEMP>\oeis_10_14_replay_6ww8qqhk\package\research\continuation_10_14\combinatorics10\two_row_terms.cpp -o <TEMP>\oeis_10_14_replay_6ww8qqhk\package\count_runtime_1000000007
+  <TEMP>\oeis_10_14_replay_6ww8qqhk\package\count_runtime_1000000007 32 1000000007 <TEMP>\oeis_10_14_replay_6ww8qqhk\package\regenerated_1000000007.txt 2
+  <TEMP>\p10_replay_w3rfblxo\wrap\g++.BAT -O3 -std=c++17 -fopenmp -DSMALL_STORAGE <TEMP>\oeis_10_14_replay_6ww8qqhk\package\research\continuation_10_14\combinatorics10\two_row_terms_compact.cpp -o <TEMP>\oeis_10_14_replay_6ww8qqhk\package\count_runtime_65521
+  <TEMP>\oeis_10_14_replay_6ww8qqhk\package\count_runtime_65521 32 65521 <TEMP>\oeis_10_14_replay_6ww8qqhk\package\regenerated_65521.txt 2
+PASS counting_prefix (1.216s)
+RUN global_scalar_structure [identity]
+  C:\Python313\python.exe research/continuation_10_14/global10/verify_global.py research/continuation_10_14/global10/recurrence_spec.json
+PASS global_scalar_structure (5.26s)
+RUN shared_211_31 [identity]
+  C:\Python313\python.exe research/continuation_10_14/global10/verify_common21131.py
+PASS shared_211_31 (167.38s)
+RUN global_cofactor_diagnostics [diagnostic]
+  C:\Python313\python.exe research/continuation_10_14/global10/verify_global.py research/continuation_10_14/global10/recurrence_spec.json --terms research/continuation_10_14/combinatorics10/terms_mod_1000000007.txt
+PASS global_cofactor_diagnostics (17.289s)
+RUN global_symbolic_small_examples [diagnostic]
+  C:\Python313\python.exe research/continuation_10_14/global10/symbolic_coefficients.py --self-check
+PASS global_symbolic_small_examples (0.504s)
+New replay logs: <repo>\solutions\P10_A264947\code\runs\full_replay

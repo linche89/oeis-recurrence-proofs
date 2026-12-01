@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-28",
+  "scope": [
+    10,
+    14
+  ],
+  "proof_standard": "written all-index mathematical proofs plus exact integer-polynomial computation certificates where required; no claim of external peer review or full proof-assistant formalization",
+  "problem_10": {
+    "sequence": "A264947",
+    "original_target": "one provably valid scalar polynomial recurrence",
+    "status": "proved explicit finite algebraic coefficient construction",
+    "representation": "B(n) q(W(n) W(n)^T,n) e_416; q=chi/(z*monic_gcd_z(chi,partial_z chi)), chi=det(z I_417-W W^T)",
+    "component_forward_orders": [
+      5,
+      12,
+      253,
+      145,
+      1
+    ],
+    "component_coefficient_degrees": [
+      24,
+      54,
+      16,
+      9,
+      0
+    ],
+    "largest_forward_shift": 416,
+    "valid_indices": "every integer n >= 1",
+    "integer_polynomial_coefficients_proved": true,
+    "last_coefficient_not_identically_zero_proved": true,
+    "uniform_coefficient_degree_upper_bound": 35692384,
+    "expanded_full_scalar_coefficients_written": false,
+    "full_characteristic_and_symbolic_gcd_expansion_executed": false,
+    "generic_rank_needed_for_primary_theorem": false,
+    "proved_generic_rank_interval": [
+      406,
+      407
+    ],
+    "exact_generic_rank_value_proved": false,
+    "minimal_order_claimed": false,
+    "supplemental_cofactor_diagnostics_are_primary_coefficient_evaluations": false,
+    "primary_proof": "research/continuation_10_14/root/squarefree_global_recurrence10.md",
+    "exact_input_specification": "research/continuation_10_14/global10/recurrence_spec.json"
+  },
+  "problem_14": {
+    "sequence": "A393394",
+    "original_target": "explicit ordinary generating function",
+    "status": "proved nonrecursive all-orders known-kernel representation and convergent Borel-Laplace completion",
+    "representation": "explicit sums over finitely many labelled tree shapes, absolutely convergent integer-displacement sums for each binomial moment, an equivalent finite matrix-tree formula, and an entire Borel series with absolutely convergent Laplace integral",
+    "domain": "all complex |x| < 3-2*sqrt(2)",
+    "unknown_profile_functions_on_formula_rhs": false,
+    "each_power_series_coefficient_given_by_a_bounded_finite_sum": true,
+    "finite_classical_univariate_closed_form_obtained": false,
+    "faster_coefficient_algorithm_claimed": false,
+    "proofs": [
+      "research/continuation_10_14/generating14/explicit_expansion.md",
+      "research/continuation_10_14/root/borel_laplace14.md"
+    ],
+    "finite_diagnostics": {
+      "literal_final_tree_formula_all_moments_through_n": 8,
+      "first_three_moments_through_n": 24,
+      "literal_pattern_avoidance_through_n": 8
+    }
+  },
+  "remaining_optional_simplifications": [
+    "compact expanded or minimal-order recurrence for #10",
+    "exact generic rank of the #10 auxiliary observation matrix",
+    "finite classical closed form or improved coefficient complexity for #14"
+  ]
+}

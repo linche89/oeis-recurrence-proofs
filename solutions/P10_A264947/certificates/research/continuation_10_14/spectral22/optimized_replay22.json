@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "arithmetic": "exact integer polynomial arithmetic; no discovery data",
+  "seconds": 97.538,
+  "checks": [
+    "original D to theta conversion",
+    "frozen multiplier matches both formal operators",
+    "complete S^49 Q = sum_j N_j S^j theta^j L identity",
+    "all 13 Mellin recurrence coefficients",
+    "strict positivity after shifting the residual leading polynomial by one"
+  ],
+  "sha256": {
+    "orbit22_operator.json": "ef516b51a472eebb8b813aa42df0ca222a4ccdbace751ed32e1ee4c860c7fa24",
+    "orbit22_small_54_12.json": "8c856b2bb82c0d62305b0d26c677f88496e4766e47d950271bd495bd6c199c9f",
+    "orbit22_small_54_12_multiplier.json": "738ba3830a82266588596d42eb752d25531bd37621d4b93961a9692ef2d65a5e",
+    "orbit22_recurrence_order12.json": "330ca1845d5d51f5f261f36d6100fccded06dcea44beaeab012e533b7931cbae"
+  }
+}

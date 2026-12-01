@@ -1,0 +1,8 @@
+PASS weighted-kernel elimination, implicit substitution, Legendre factorization.
+PASS zero: exact Gosper certificate and all exceptional indices n=0..4.
+PASS half: exact Gosper certificate and all exceptional indices n=0..5.
+PASS exact Ore common multiple: order7 degree57; common divisor and leading coefficient positive for n>=0.
+PASS original A215562 operator: order7 degree63, leading coefficient positive for every n>=0.
+PASS original prefix-walk definition versus exact one-sum formula and scalar recurrence.
+Initial values a(0)..a(6): [1, 7, 403, 40350, 5223915, 783353872, 129141898872]
+ALL EXACT CHECKS PASSED. This is an all-index proof, not a finite-term guess.

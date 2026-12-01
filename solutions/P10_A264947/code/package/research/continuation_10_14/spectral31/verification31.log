@@ -1,0 +1,28 @@
+PASS exact original connection / X primitive r 0 2.8
+PASS exact original connection / X primitive r 1 5.86
+PASS exact original connection / X primitive r 2 10.78
+PASS exact original connection / X primitive t 0 13.24
+PASS exact original connection / X primitive t 1 16.75
+PASS exact original connection / X primitive t 2 22.37
+ALL SIX CONNECTIONS PASS 22.37
+PASS original spectral weights, full Jacobian and X reduction 23.38
+loaded integer numerator / denominator forms 40.9
+PASS exact initial Hermite reduction 74.33
+PASS exact derivative / Hermite identity 0 74.49
+PASS exact derivative / Hermite identity 1 74.71
+PASS exact derivative / Hermite identity 2 74.99
+PASS exact derivative / Hermite identity 3 75.4
+PASS exact derivative / Hermite identity 4 75.93
+PASS exact derivative / Hermite identity 5 76.66
+PASS exact derivative / Hermite identity 6 77.68
+PASS exact derivative / Hermite identity 7 79.01
+PASS exact derivative / Hermite identity 8 80.81
+PASS exact derivative / Hermite identity 9 83.1
+PASS exact derivative / Hermite identity 10 85.76
+PASS exact derivative / Hermite identity 11 88.91
+PASS exact derivative / Hermite identity 12 92.92
+PASS exact derivative / Hermite identity 13 97.62
+PASS exact derivative / Hermite identity 14 103.2
+PASS exact derivative / Hermite identity 15 109.97
+PASS final exact scalar differential operator 134.72
+ALL EXACT CHECKS PASS 135.01

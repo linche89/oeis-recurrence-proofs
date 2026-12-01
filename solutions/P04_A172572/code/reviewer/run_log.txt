@@ -1,0 +1,43 @@
+A172572 N= 40 time 38.9s [1, 90, 67950, 90291600]
+A172671 N= 40 time 53.7s [1, 90, 202410, 747558000]
+A172572 order 3 degrees [9, 9, 9, 9]
+A172572 certificate entries: [0, 0, 0] time 0.5s
+A172671 order 4 degrees [13, 13, 13, 13, 13]
+A172671 certificate entries: [0, 0, 0, 0] time 0.7s
+A172572 DP(1..40) == b-file: True b-file range 1 75
+A172671 DP(1..40) == b-file: True b-file range 1 75
+A172572 bridge (3n)!/(n!)^6 E[Q_n^6] == DP for n=0..40: True 0.0s
+A172572 V_{n+1}=T(n)V_n with direct moments, n=1..29: True
+A172671 bridge (3n)!/(n!)^6 E[Q_n^6] == DP for n=0..40: True 0.0s
+A172671 V_{n+1}=T(n)V_n with direct moments, n=1..29: True
+A172572 recurrence residual zero on b-file for n=0..72 (a(0)=1): True []
+A172572 extended by recurrence to n=2500, all integer, 0.0s
+A172671 recurrence residual zero on b-file for n=0..71 (a(0)=1): True []
+A172671 extended by recurrence to n=2500, all integer, 0.1s
+A172572 Gaussian-moment value == recurrence value at n=60,100,150,200 (0.2s)
+A172671 Gaussian-moment value == recurrence value at n=60,100,150,200 (0.2s)
+A172572 N=2499: a(p)==90 mod p^2 fails for primes: [] (#primes tested 367)
+A172572   a(n p^r)==a(n p^(r-1)) mod p^(2r): tests=7543 fails=0 first=[] ; cases where NOT also mod p^(2r+1): 1741   0.0s
+A172671 N=2499: a(p)==90 mod p^2 fails for primes: [] (#primes tested 367)
+A172671   a(n p^r)==a(n p^(r-1)) mod p^(2r): tests=7543 fails=0 first=[] ; cases where NOT also mod p^(2r+1): 1724   0.0s
+lemma (4)-(6) random tests: 20000 bad 0
+N 1 #vectors 15 sum M = 90
+N 2 #vectors 130 sum M = 67950
+   p=2 t=1: (3) and termwise congruences OK
+N 3 #vectors 760 sum M = 90291600
+   p=3 t=1: (3) and termwise congruences OK
+N 4 #vectors 3355 sum M = 154700988750
+   p=2 t=2: (3) and termwise congruences OK
+N 5 #vectors 12043 sum M = 306407299538340
+   p=5 t=1: (3) and termwise congruences OK
+N 6 #vectors 36935 sum M = 666569141498660400
+   p=2 t=1: (3) and termwise congruences OK
+   p=3 t=1: (3) and termwise congruences OK
+N 7 #vectors 100135 sum M = 1548539246648239560000
+   p=7 t=1: (3) and termwise congruences OK
+N 8 #vectors 245870 sum M = 3776577900841430197548750
+   p=2 t=3: (3) and termwise congruences OK
+
+real	1m52.780s
+user	0m0.000s
+sys	0m0.045s

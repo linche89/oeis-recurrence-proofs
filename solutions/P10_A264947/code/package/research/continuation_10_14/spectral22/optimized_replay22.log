@@ -1,0 +1,11 @@
+optional exact GMP acceleration True
+PASS stored integer multiplier step 48 0.797
+PASS stored integer multiplier step 40 4.671
+PASS stored integer multiplier step 32 16.157
+PASS stored integer multiplier step 24 35.254
+PASS stored integer multiplier step 16 58.246
+PASS stored integer multiplier step 8 80.801
+PASS stored integer multiplier step 0 97.53
+PASS complete integer Ore identity 97.53
+PASS exact Mellin coefficients and nonsingularity for n>=1 97.538
+ALL OPTIMIZED TYPE22 CHECKS PASS

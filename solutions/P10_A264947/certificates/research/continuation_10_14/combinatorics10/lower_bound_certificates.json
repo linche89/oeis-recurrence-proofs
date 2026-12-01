@@ -1,0 +1,46 @@
+{
+  "theorem": "Each nonzero minor excludes any nonzero rational polynomial recurrence of the indicated simultaneous order/degree bounds, valid for every n>=1.",
+  "entries": "M[n,(j,k)]=n^k a(n+j) mod p, lexicographic columns (j,k), n=1..minor_size",
+  "certificates": [
+    {
+      "term_file": "terms_mod_1000000007.txt",
+      "sha256": "663e1bbf2fcc85da33437ef755b140dacb5a2c11f1cb07116274fb71be4aab20",
+      "prime": 1000000007,
+      "order_bound": 30,
+      "degree_bound": 30,
+      "start_n": 1,
+      "minor_size": 961,
+      "determinant_mod_prime": 414167727
+    },
+    {
+      "term_file": "terms_mod_65521_extended.txt",
+      "sha256": "9f5b1b81ceadc568b687defdf9e1a47c45c5c52064148c8be42236634e246ce4",
+      "prime": 65521,
+      "order_bound": 30,
+      "degree_bound": 30,
+      "start_n": 1,
+      "minor_size": 961,
+      "determinant_mod_prime": 52641
+    },
+    {
+      "term_file": "terms_mod_65521_extended.txt",
+      "sha256": "9f5b1b81ceadc568b687defdf9e1a47c45c5c52064148c8be42236634e246ce4",
+      "prime": 65521,
+      "order_bound": 36,
+      "degree_bound": 37,
+      "start_n": 1,
+      "minor_size": 1406,
+      "determinant_mod_prime": 41887
+    },
+    {
+      "term_file": "terms_mod_65521_extended.txt",
+      "sha256": "9f5b1b81ceadc568b687defdf9e1a47c45c5c52064148c8be42236634e246ce4",
+      "prime": 65521,
+      "order_bound": 37,
+      "degree_bound": 36,
+      "start_n": 1,
+      "minor_size": 1406,
+      "determinant_mod_prime": 33019
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "packaging-only input/path adaptations; no mathematical proof or recurrence coefficients changed",
+  "source_root_relative": "research/continuation_10_14",
+  "changes": [
+    {
+      "file": "research/continuation_10_14/combinatorics10/orbit211_operator.json",
+      "action": "verified formal and previously checked candidate mathematical payloads are identical",
+      "ignored_metadata": [
+        "certificate",
+        "status",
+        "verification"
+      ],
+      "mathematical_payload_sha256": "621b885a9e53cb3e2b735a47ec5552744f4136428650691b0f14e98f72f32623"
+    },
+    {
+      "file": "research/continuation_10_14/combinatorics10/orbit211_certificate.json",
+      "action": "verified formal and previously checked candidate mathematical payloads are identical",
+      "ignored_metadata": [
+        "status"
+      ],
+      "mathematical_payload_sha256": "5366e3d409f6489c02b486ddc0970075e512ae35e759b5e55396b7d6ccc5c853"
+    },
+    {
+      "file": "research/continuation_10_14/combinatorics10/verify_orbit211.py",
+      "action": "read formal filenames only; remove output rewrites; all algebraic checks unchanged"
+    },
+    {
+      "file": "research/continuation_10_14/spectral31/verify_orbit31.py",
+      "action": "remove unavailable candidate fallback; formal data and algebraic checks unchanged"
+    },
+    {
+      "file": "research/continuation_10_14/combinatorics10/lower_bound_certificates.json",
+      "action": "reference the supplied longer 65521 term table for the 961x961 certificate; its needed prefix is byte-for-byte identical",
+      "original_prefix_sha256": "8120ad264451c185cab6dba683f6aa71bc1e9257605b7b7d1d5cd9c0daeda048",
+      "extended_table_sha256": "9f5b1b81ceadc568b687defdf9e1a47c45c5c52064148c8be42236634e246ce4",
+      "minor_and_determinant_unchanged": true
+    },
+    {
+      "file": "run_checks.py",
+      "action": "restore each registered required input from the frozen package before each independent replay; previous checker timing reports cannot contaminate later byte-hashed inputs"
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\CT}{\operatorname{CT}}
+
+\title[A single-sum formula and a recurrence for A215562]{A single-sum formula and an explicit order-seven recurrence for the generalized ballot numbers A215562}
+\author{TODO}
+\date{November 28, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $a(n)$ be the number of arrangements of $n$ copies of each of $1,2,3,4$ in which every prefix of length $j$ has sum at most $5j/2$ (OEIS A215562).
+Kauers and Koutschan listed this sequence as one for which not even a conjectural recurrence was known, although $134$ terms were available.
+We prove two results:
+\begin{itemize}
+\item for $n\ge1$, an explicit single-sum formula for $a(n)$, a finite sum of hypergeometric terms involving binomial coefficients with half-integral upper index;
+\item a linear recurrence of order $7$ for $a(n)$ with integer polynomial coefficients of degree $63$, valid for every $n\ge0$, whose leading coefficient has no nonnegative integer root.
+\end{itemize}
+We do not claim that this recurrence has minimal order.
+
+The single sum is derived from a weighted kernel equation, multi-parameter Lagrange inversion and a short chain of classical identities.
+The recurrence comes from two exact Gosper--Zeilberger certificates for the two hypergeometric components of the sum, together with an explicit Ore-algebra common left multiple.
+All certificates are identities over $\Q(n,\ell)$ or $\Q[n]$.
+An independent dynamic program confirms the single sum for $n\le250$ and the recurrence on all terms up to $n=250$.
+A Lean~4 formalization machine-checks the following by exact polynomial computations, using \texttt{native\_decide}:
+\begin{itemize}
+\item all certificate identities, after clearing denominators;
+\item the Ore common-multiple identities;
+\item the conversion to the raw recurrence;
+\item many numerical instances.
+\end{itemize}
+The formalization also proves the single-sum formula from the defining words and the order-seven recurrence for every $n\ge0$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $k\ge1$, consider the words of length $kn$ that contain each of the letters $1,\dots,k$ exactly $n$ times.
+Heinz's table A215561~\cite{oeisA215561} counts those whose length-$j$ prefix sums never exceed their average value $j(k+1)/2$.
+Row $k=4$ is A215562~\cite{oeisA215562}:
+\[
+  (a(n))_{n\ge0}=1,\ 7,\ 403,\ 40350,\ 5223915,\ 783353872,\ 129141898872,\ \dots
+\]
+The b-file contains $134$ terms ($n\le133$), due to Heinz and Kotesovec.
+Kauers and Koutschan~\cite{KK23} could guess recurrences for neighbouring rows; for instance, the row $k=5$ (A215570) has a conjectured order-$3$ recurrence, which is proved in a companion paper.
+For $k=4$, however, they found no recurrence at all from the available data and asked for one.
+
+We answer this question.
+The average $5/2$ is not an integer.
+After centering and doubling, the letters become the steps $\pm1,\pm3$, each used exactly $n$ times, and the condition becomes nonnegativity of the path.
+The ``exactly $n$ times'' constraint is handled by a fully weighted kernel equation followed by a multivariate coefficient extraction.
+This leads to a single sum (Theorem~\ref{thm:sum}).
+The sum splits into two hypergeometric components.
+Each component has a certified recurrence, of orders $3$ and $4$.
+An explicit common left multiple of these two operators gives the recurrence of Theorem~\ref{thm:rec}.
+
+The size of that recurrence explains why guessing failed.
+The normalized operator has order $7$ and degree $57$, so an ansatz would have $8\cdot58=464$ unknowns; in the raw normalization it has degree $63$, giving $8\cdot64=512$ unknowns.
+Both numbers are far more than the $134$ known terms.
+
+\subsection*{Related work}
+Directed lattice paths with a finite step set are treated by the kernel method of Banderier and Flajolet~\cite{BF02}.
+Explicit formulas for ``basketball walks'' (steps $\pm1,\pm2$) were given by Banderier, Krattenthaler, Krinik, Kruchinin, Kruchinin, Nguyen and Wallner~\cite{BKKKKNW}.
+Our setting differs because each step type has a prescribed multiplicity.
+We re-derive all formulas that are needed.
+
+\section{Main results}
+
+For $x\in\Q$ and $k\in\Z_{\ge0}$, let $\binom xk=x(x-1)\cdots(x-k+1)/k!$.
+
+\begin{theorem}\label{thm:sum}
+For every $n\ge1$,
+\begin{equation}\label{eq:single}
+a(n)=\sum_{\ell=0}^{n-1}2^{2\ell+3}\binom{4n}{\ell}\frac{4n-3-3\ell}{(2n-1-\ell)^2}\binom{2n-1-\ell}{n-1-\ell}^{\!2}\left\{\binom{2n+\frac12}{\ell+2}-\binom{2n}{\ell+2}\right\}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:rec}
+There are polynomials $r_0,\dots,r_7\in\Z[n]$ of degree $63$ such that
+\[
+  \sum_{j=0}^7r_j(n)\,a(n+j)=0\qquad\text{for every }n\ge0 .
+\]
+They are listed in the ancillary file \texttt{certificates/order7\_raw\_operator.json}.
+All coefficients of $r_7$, as a polynomial in $n$, are positive.
+Consequently the recurrence and $a(0),\dots,a(6)$ determine the sequence.
+Explicitly,
+\[
+  r_j(n)=M(n)\,p_j(n)\,\frac{\prod_{t=1}^{j}(n+t)^4}{\prod_{t=1}^{4j}(4n+t)},
+\qquad
+  M(n)=\frac{2^{16}\prod_{t=0}^{5}(2n+2t+1)\prod_{t=0}^{9}(4n+2t+1)}{(n+1)^3(n+2)^2(n+3)^2(n+4)^2(n+5)},
+\]
+where $L=\sum_{j=0}^7p_j(n)S_n^j$ is the order-$7$, degree-$57$ operator in \texttt{order7\_operator.json}.
+This operator annihilates $u_n=n!^4a(n)/(4n)!$.
+\end{theorem}
+
+\section{The weighted kernel equation}
+
+\subsection{Centering}
+Replace each letter $v\in\{1,2,3,4\}$ by the step $5-2v\in\{3,1,-1,-3\}$.
+The prefix condition $2(w_1+\dots+w_j)\le5j$ says exactly that every partial sum of the steps is $\ge0$.
+The total sum is $0$.
+So $a(n)$ is the number of nonnegative paths from $0$ to $0$ that use each of the steps $+1,+3,-1,-3$ exactly $n$ times.
+
+Give these steps the weights $a,b,c,d$ respectively (no confusion with the sequence $a(n)$ will arise), and give each step the length marker $z$.
+Let $F(u)=F(u;z)\in\Q[a,b,c,d][u][[z]]$ be the generating function of nonnegative paths from $0$, with $u$ marking the final height.
+Write $F_i=[u^i]F$ and $E=F_0$.
+Then $a(n)=[a^nb^nc^nd^n]E|_{z=1}$.
+Splitting off the last step and subtracting the forbidden transitions gives the kernel equation:
+\begin{itemize}
+\item from height $0$: the steps $-1$ and $-3$;
+\item from height $1$: the step $-3$;
+\item from height $2$: the step $-3$.
+\end{itemize}
+\begin{equation}\label{eq:kernel}
+  \bigl(u^3-z(au^4+bu^6+cu^2+d)\bigr)F(u)=u^3-z(cE+dF_2)u^2-z\,dF_1\,u-z\,dE .
+\end{equation}
+
+\begin{lemma}\label{lem:roots}
+Let $\mathbb K$ be the field of Puiseux series in $z$ over an algebraic closure of $\Q(a,b,c,d)$.
+The kernel $K(u)=u^3-z(au^4+bu^6+cu^2+d)$ has six distinct roots in $\mathbb K$:
+\begin{itemize}
+\item three small roots $\rho_1,\rho_2,\rho_3$ of valuation $1/3$;
+\item three large roots of valuation $-1/3$.
+\end{itemize}
+The right side of~\eqref{eq:kernel} equals $(u-\rho_1)(u-\rho_2)(u-\rho_3)$.
+\end{lemma}
+
+\begin{proof}
+The Newton polygon has vertices $(0,1)$, $(3,0)$, $(6,1)$.
+The leading terms of the roots are $\rho^3=dz$ and $u^3=1/(bz)$, so the six roots are distinct.
+As in the companion paper, $F(\rho_i)$ converges for each small root, and $K(\rho_i)=0$, so the monic cubic on the right of~\eqref{eq:kernel} vanishes at $\rho_1,\rho_2,\rho_3$.
+\end{proof}
+
+\subsection{Vieta's relations}
+Let $s_1,s_2,s_3$ be the elementary symmetric functions of the small roots and $t_1,t_2,t_3$ those of the large roots.
+We set $z=1$ (all relations are homogeneous) and put $q=bdE^2$.
+Lemma~\ref{lem:roots} gives $s_3=dE$.
+The polynomial $bu^6+au^4-u^3+cu^2+d$ has these six roots. Its elementary symmetric functions are
+\[
+  e_1=0,\quad e_2=\tfrac ab,\quad e_3=\tfrac1b,\quad e_4=\tfrac cb,\quad e_5=0,\quad e_6=\tfrac db,
+\]
+and $e_k=\sum_{i}s_it_{k-i}$ with $s_0=t_0=1$.
+
+\begin{lemma}\label{lem:vieta}
+The relations $e_1=0$, $e_6=d/b$ and $e_5=0$ give, in this order,
+\[
+  t_1=-s_1,\qquad t_3=\frac1{bE},\qquad t_2=-\frac{s_2}{q}.
+\]
+The relations $e_2$, $e_4$ and $e_3$ are then equivalent to
+\begin{equation}\label{eq:vieta}
+s_1^2=\frac{q-1}{q}s_2-\frac ab,\qquad
+s_2^2=\frac{q(1-q)}{bE}s_1-\frac{qc}{b},\qquad
+s_1s_2=\frac{q(q+1-E)}{bE(q+1)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $e_1=s_1+t_1$ and $e_6=s_3t_3$.
+Also $e_5=s_3t_2+s_2t_3=dE\,t_2+s_2/(bE)$, which vanishes exactly when $t_2=-s_2/(bdE^2)$.
+Substituting these into $e_2=s_2+t_2+s_1t_1$, $e_4=s_3t_1+s_2t_2+s_1t_3$ and $e_3=s_3+t_3+s_1t_2+s_2t_1$ gives the three relations after a short rearrangement.
+For instance, $e_3=1/b$ reads $s_1s_2(1+1/q)=dE+\frac1{bE}-\frac1b=\frac{q+1-E}{bE}$.
+A SymPy check is in \texttt{kernel\_vieta9.py}.
+\end{proof}
+
+\subsection{Elimination}
+For indeterminates with $x^2=Ay+B$, $y^2=Cx+D$ and $\mathsf v=xy$, one has
+\begin{multline}\label{eq:elim}
+0=\mathsf v^4-3AC\mathsf v^3+(3A^2C^2-2BD)\mathsf v^2+(ABCD-A^3C^3)\mathsf v\\
++A^2BC^2D-A^2D^3-B^3C^2+B^2D^2 .
+\end{multline}
+To prove~\eqref{eq:elim}, substitute $\mathsf v=xy$ and repeatedly replace $x^2$ and $y^2$. The total degree drops until the remainder is $0$.
+Apply~\eqref{eq:elim} with $x=s_1$, $y=s_2$, $A=\frac{q-1}q$, $B=-\frac ab$, $C=\frac{q(1-q)}{bE}$, $D=-\frac{qc}b$ and $\mathsf v=s_1s_2$ from~\eqref{eq:vieta}.
+Then introduce
+\[
+X=ac,\quad Y=bd,\quad H=a^3d+bc^3,\qquad x=XE^2,\quad q=YE^2,\quad h=HE^4 .
+\]
+The result is $\frac{q}{b^4E^4(1+q)^4}$ times
+\begin{equation}\label{eq:alg}
+(1+q-E)(1+q^3-qE)^3+(1+q)^2x(1+q^3-qE)(q^3-3q^2-3q+1+2qE)+(1+q)^4\{qx^2+(1-q)^2h\}.
+\end{equation}
+Since the prefactor is nonzero, the left side of~\eqref{eq:alg} vanishes.
+This last step is a polynomial identity, checked exactly by the package checker.
+We also checked~\eqref{eq:alg} directly on the enumerated weighted excursions through total degree $22$ (\texttt{kernel\_series.py}).
+
+\begin{proposition}\label{prop:alg}
+Equation~\eqref{eq:alg}$=0$, viewed as an equation for $E$, has a unique power-series solution with constant term $1$, in each of the rings $\Q[[x,q,h]]$ and $\Q[[a,b,c,d]]$.
+In particular $E=\Phi(XE^2,YE^2,HE^4)$, where $\Phi(x,q,h)\in\Q[[x,q,h]]$ is the solution with $\Phi(0)=1$ (with $x,q,h$ treated as independent variables).
+\end{proposition}
+
+\begin{proof}
+At $x=q=h=0$ the polynomial~\eqref{eq:alg} is $1-E$, whose $E$-derivative is $-1$.
+Hensel's lemma (the formal implicit function theorem) gives existence and uniqueness of the solution with constant term $1$ in each ring.
+The walk series $E$ and the composite $\Phi(XE^2,YE^2,HE^4)$ are both such solutions in $\Q[[a,b,c,d]]$, so they coincide.
+\end{proof}
+
+\section{Multi-parameter Lagrange inversion and the positive formula}
+
+\begin{lemma}[Multi-parameter Lagrange inversion]\label{lem:mlagrange}
+Let $K$ be a field of characteristic $0$ and $\varphi_1,\dots,\varphi_m\in K[[v]]$.
+Let $v\in K[[x_1,\dots,x_m]]$ be the unique solution with $v(0)=0$ of $v=\sum_rx_r\varphi_r(v)$.
+Then for every $H\in K[[v]]$ and $\alpha\in\Z_{\ge0}^m$ with $N=|\alpha|\ge1$,
+\[
+  [x^\alpha]H(v)=\frac{1}{N}\binom{N}{\alpha_1,\dots,\alpha_m}[v^{N-1}]\,H'(v)\prod_r\varphi_r(v)^{\alpha_r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Substitute $x_r=ty_r$.
+Then $v=t\,\Psi(v)$ with $\Psi=\sum_ry_r\varphi_r$, and $[x^\alpha]H(v)=[t^Ny^\alpha]H(v)$.
+The one-variable Lagrange--B\"urmann formula~\cite[Thm.~5.4.2 and Cor.~5.4.3]{EC2} gives $[t^N]H(v)=\frac1N[v^{N-1}]H'(v)\Psi(v)^N$.
+Extracting $[y^\alpha]$ from $\Psi^N$ with the multinomial theorem proves the claim.
+If some $\varphi_r(0)=0$, the formula remains valid: the identity is polynomial in the coefficients of the $\varphi_r$, so this case follows by specialization.
+\end{proof}
+
+\subsection{A convenient substitution}
+Put
+\[
+  \Phi=(1+q)\Bigl(1+\frac{(1-q)^2}{q}\,v\Bigr),\qquad A=\frac{qx}{(1-q)^4},\qquad B=\frac{qh}{(1-q)^6}.
+\]
+A direct expansion (checked by the package) shows that the left side of~\eqref{eq:alg} becomes
+\[
+  \frac{(1-q)^8(1+q)^4}{q}\bigl\{A(1+v-2v^2)+A^2+B-v(1-v)^3\bigr\}.
+\]
+Since $1+v-2v^2=(1-v)(1+2v)$, the equation turns into
+\begin{equation}\label{eq:v}
+  v=A\,\frac{1+2v}{(1-v)^2}+\frac{A^2+B}{(1-v)^3}.
+\end{equation}
+Let $v(A,B)$ be the solution of~\eqref{eq:v} with $v(0)=0$.
+Since $A$ and $B$ are divisible by $q$ in $\Q[[x,q,h]]$, so is $v$.
+Hence $(1+q)(1+(1-q)^2v/q)$ lies in $\Q[[x,q,h]]$, has constant term $1$ and solves~\eqref{eq:alg}, so by Proposition~\ref{prop:alg} it equals $\Phi$.
+
+\subsection{Coefficient extraction}
+As in the companion paper, Lagrange inversion with markers of degree $2,2,4$ attached to $X,Y,H$ gives
+\begin{equation}\label{eq:lag}
+  [X^iY^jH^k]E=\frac1{D+1}[x^iq^jh^k]\Phi(x,q,h)^{D+1},\qquad D=2i+2j+4k .
+\end{equation}
+Expand $H^k$ with $s_1$ factors $a^3d$ and $s_2$ factors $bc^3$.
+In the monomial $X^iY^j(a^3d)^{s_1}(bc^3)^{s_2}$ the exponents of $a,b,c,d$ are $i+3s_1$, $j+s_2$, $i+3s_2$ and $j+s_1$.
+All four equal $n$ exactly when $s_1=s_2=s$, $i=n-3s$, $j=n-s$ and $k=2s$, with multiplicity $\binom{2s}{s}$.
+Then $D=4n$.
+Now
+\[
+\Phi^{4n+1}=(1+q)^{4n+1}(1+\gamma v)^{4n+1},\qquad \gamma=\frac{(1-q)^2}{q}.
+\]
+Since $A$ is $x$ times a series in $q$ and $B$ is $h$ times a series in $q$,
+\[
+  [x^{n-3s}h^{2s}]\Phi^{4n+1}=\frac{q^{\,n-s}}{(1-q)^{4n}}(1+q)^{4n+1}\,[A^{n-3s}B^{2s}](1+\gamma v)^{4n+1}.
+\]
+Treat $C:=A^2$ as an independent variable.
+Apply Lemma~\ref{lem:mlagrange} with $\varphi_A=\frac{1+2v}{(1-v)^2}$, $\varphi_C=\varphi_B=(1-v)^{-3}$ and $H=(1+\gamma v)^{4n+1}$, and then substitute $C=A^2$.
+With $t$ factors of $C$, write
+\[
+r=n-3s-2t,\qquad N=r+t+2s=n-s-t,
+\]
+and note that $-2r-3t-6s=-(2n-t)$. Then
+\[
+[A^{n-3s}B^{2s}](1+\gamma v)^{4n+1}=\sum_t\frac{(4n+1)(N-1)!}{r!\,t!\,(2s)!}[v^{N-1}]\,\gamma(1+\gamma v)^{4n}\frac{(1+2v)^r}{(1-v)^{2n-t}} .
+\]
+Expand $(1+\gamma v)^{4n}=\sum_\ell\binom{4n}\ell\gamma^\ell v^\ell$ and collect powers of $q$, using $\gamma^{\ell+1}=(1-q)^{2\ell+2}q^{-\ell-1}$.
+This proves, for $n\ge1$,
+\begin{equation}\label{eq:pos}
+a(n)=\sum_{\substack{s,t\ge0\\3s+2t\le n}}\frac{(N-1)!}{s!^2\,t!\,r!}\sum_{\ell=0}^{N-1}B_{n,\ell}\,[v^{N-1-\ell}]\frac{(1+2v)^r}{(1-v)^{2n-t}},
+\end{equation}
+where
+\begin{equation}\label{eq:Bnl}
+B_{n,\ell}=\binom{4n}{\ell}[q^{\ell+1}](1+q)^{4n+1}(1-q)^{-4n+2+2\ell}.
+\end{equation}
+Note that $N\ge1$ when $n\ge1$, and that $\binom{2s}{s}/(2s)!=1/s!^2$.
+
+\section{Collapse to a single sum}
+
+\begin{lemma}\label{lem:B}
+$B_{n,\ell}=2^{2\ell+3}\binom{4n}\ell\Bigl\{\binom{2n+\frac12}{\ell+2}-\binom{2n}{\ell+2}\Bigr\}$.
+\end{lemma}
+
+\begin{proof}
+Write the coefficient as the residue at $q=0$ of $(1+q)^{4n+1}(1-q)^{-4n+2+2\ell}q^{-\ell-2}\,dq$.
+Substitute $q=(t-1)/(t+1)$, so that $1+q=\frac{2t}{t+1}$, $1-q=\frac2{t+1}$ and $dq=\frac{2\,dt}{(t+1)^2}$.
+The form becomes $2^{2\ell+4}\,t^{4n+1}(t-1)\,(t^2-1)^{-\ell-3}\,dt$ at $t=1$.
+Next substitute $w=t^2-1$, so $t=(1+w)^{1/2}$ and $dt=dw/(2t)$.
+The residue becomes $2^{2\ell+3}[w^{\ell+2}]\{(1+w)^{2n+1/2}-(1+w)^{2n}\}$.
+\end{proof}
+
+Define
+\[
+R_n(v)=\sum_{3s+2t\le n}\frac{(n-s-t-1)!}{s!^2\,t!\,(n-3s-2t)!}\,v^{s+t}(1+2v)^{n-3s-2t}(1-v)^t .
+\]
+Since $N-1-\ell=n-1-\ell-(s+t)$, formula~\eqref{eq:pos} can be rewritten as
+\begin{equation}\label{eq:aR}
+a(n)=[v^{n-1}]\,(1-v)^{-2n}R_n(v)\sum_{\ell\ge0}B_{n,\ell}v^\ell .
+\end{equation}
+
+\begin{lemma}[Constant term of a logarithm]\label{lem:ctlog}
+Let $\mathcal R$ be a commutative $\Q$-algebra complete for a filtration, and let $A,\beta,\gamma\in\mathcal R$ with $A\equiv1$ and $\beta\equiv\gamma\equiv0$ modulo the first filtration step.
+Then, in $\mathcal R[w,w^{-1}]$ completed,
+\[
+\CT_w\log(A-\beta w-\gamma/w)=\log\frac{A+\sqrt{A^2-4\beta\gamma}}2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\Delta=A^2-4\beta\gamma$, $\mu=2\beta/(A+\sqrt\Delta)$ and $\nu=2\gamma/(A+\sqrt\Delta)$.
+Expanding the right side and using $2\beta\gamma/(A+\sqrt\Delta)=(A-\sqrt\Delta)/2$ gives
+\[
+A-\beta w-\gamma/w=\tfrac{A+\sqrt\Delta}2(1-\mu w)(1-\nu/w).
+\]
+Take logarithms.
+The series $\log(1-\mu w)$ contains only positive powers of $w$, and $\log(1-\nu/w)$ only negative powers.
+Hence their constant terms vanish (\texttt{collapse\_checks9.py}, part (a)).
+\end{proof}
+
+Apply Lemma~\ref{lem:ctlog} in $\mathcal R=\Q[v][[z]]$ with $A=A(z,v):=1-(1+2v)z-v(1-v)z^2$, $\beta=z$ and $\gamma=vz^2$.
+Expand $-\log(1-y)=\sum_my^m/m$ with $y=(1+2v)z+v(1-v)z^2+wz+vz^2/w$.
+Choose the four terms $r$, $t$, $s$, $s$ times; the constant term in $w$ forces the last two counts to be equal.
+The $z$-degree is $r+2t+3s=n$, and $m=n-s-t$.
+The multinomial coefficient divided by $m$ is $\frac{(n-s-t-1)!}{r!\,t!\,s!^2}$. Hence
+\begin{equation}\label{eq:logGF}
+\sum_{n\ge1}R_n(v)z^n=-\log\frac{A(z,v)+\sqrt{A(z,v)^2-4vz^3}}{2}.
+\end{equation}
+The discriminant factors as
+\begin{equation}\label{eq:disc}
+A(z,v)^2-4vz^3=(1-vz)^2\bigl\{1-2(1+v)z+(1-v)^2z^2\bigr\}.
+\end{equation}
+Let $\mathcal N=3-(1+2v)z+v(1-v)z^2=(1-vz)(3+(v-1)z)$.
+A direct computation in $\Q(v,z)[\sqrt\Delta]$ shows
+\[
+-z\frac{d}{dz}\log\frac{A+\sqrt\Delta}{2}=\frac{\mathcal N}{2\sqrt\Delta}-\frac32 .
+\]
+(See \texttt{collapse\_checks9.py}, part (c).)
+Here $\sqrt\Delta=(1-vz)\sqrt{1-2(1+v)z+(1-v)^2z^2}$ by~\eqref{eq:disc}, and the factor $1-vz$ cancels.
+Let $J_n(v)=\sum_k\binom nk^2v^k$.
+The classical generating function $\sum_{n\ge0}J_n(v)z^n=\{1-2(1+v)z+(1-v)^2z^2\}^{-1/2}$ (a form of the Legendre generating function) then gives, for $n\ge1$,
+\begin{equation}\label{eq:RJ}
+R_n(v)=\frac{3J_n(v)+(v-1)J_{n-1}(v)}{2n}.
+\end{equation}
+Euler's transformation ${}_2F_1(a,b;c;v)=(1-v)^{c-a-b}{}_2F_1(c-a,c-b;c;v)$~\cite[\S2.2]{AAR} with $a=b=-n$, $c=1$ reads
+\[
+J_n(v)=(1-v)^{2n+1}\sum_{k\ge0}\binom{n+k}{k}^2v^k .
+\]
+Insert this for $n$ and $n-1$ in~\eqref{eq:RJ}, and use $\binom{n+k-1}{k-1}=\frac k{n+k}\binom{n+k}k$ and $\binom{n+k-1}{k}=\frac n{n+k}\binom{n+k}k$. This gives
+\begin{equation}\label{eq:coef}
+[v^k](1-v)^{-2n}R_n(v)=\frac{3(n+k)^2-3k^2-n^2}{2n(n+k)^2}\binom{n+k}k^2=\frac{n+3k}{(n+k)^2}\binom{n+k}{k}^2 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sum}]
+Combine~\eqref{eq:aR}, Lemma~\ref{lem:B} and~\eqref{eq:coef} with $k=n-1-\ell$.
+Then $n+3k=4n-3-3\ell$ and $n+k=2n-1-\ell$.
+\end{proof}
+
+\section{Two creative-telescoping certificates}
+
+For $\alpha\in\{0,\frac12\}$ and $m\ge1$, set
+\[
+U_\alpha(m,\ell)=\frac{m!^4}{(4m)!}2^{2\ell+3}\binom{4m}{\ell}\frac{4m-3-3\ell}{(2m-1-\ell)^2}\binom{2m-1-\ell}{m-1-\ell}^{\!2}\binom{2m+\alpha}{\ell+2}.
+\]
+Let $s_\alpha(m)=\sum_{\ell=0}^{m-1}U_\alpha(m,\ell)$ for $m\ge1$, and put $s_0(0)=0$, $s_{1/2}(0)=1$.
+By Theorem~\ref{thm:sum},
+\begin{equation}\label{eq:uss}
+u_n:=\frac{n!^4}{(4n)!}a(n)=s_{1/2}(n)-s_0(n)\qquad(n\ge0).
+\end{equation}
+
+\begin{proposition}\label{prop:comp}
+Let $P=\sum_{j=0}^3P_j(n)S_n^j$ (degree $14$) and $Q=\sum_{j=0}^4Q_j(n)S_n^j$ (degree $23$) be the operators in \texttt{exact\_zero\_operator.json} and \texttt{exact\_half\_operator.json}.
+Then $(Ps_0)(n)=0$ and $(Qs_{1/2})(n)=0$ for all $n\ge0$.
+\end{proposition}
+
+The proof uses certificates of the following form.
+Let $r=3$ for $\alpha=0$ and $r=4$ for $\alpha=\frac12$, and write $p_j$ for $P_j$, resp.\ $Q_j$.
+Put $V_\alpha(m,\ell)=U_\alpha(m,\ell)/(4m-3-3\ell)$.
+Its shift quotient in $\ell$ is
+\begin{equation}\label{eq:rho}
+\rho_\alpha(m,\ell)=\frac{V_\alpha(m,\ell+1)}{V_\alpha(m,\ell)}=\frac{4(4m-\ell)(m-1-\ell)^2(2m+\alpha-2-\ell)}{(\ell+1)(\ell+3)(2m-2-\ell)^2}.
+\end{equation}
+The quotients $c_j(n,\ell)=U_\alpha(n+j,\ell)/V_\alpha(n+r,\ell)$ are rational functions as well.
+We computed them from the $\Gamma$-form of $U_\alpha$; all their factors are listed in the Lean data file.
+The package supplies polynomials $N,D,A,B,X$ (data files \texttt{certificate\_zero.json} and \texttt{certificate\_half.json}) for which the following hold in $\Q(n,\ell)$:
+\begin{align}
+\sum_{j=0}^rp_j(n)\,c_j(n,\ell)&=\frac{N(n,\ell)}{D(n,\ell)},\label{eq:c20}\\
+\rho_\alpha(n+r,\ell)\frac{D(n,\ell)}{D(n,\ell+1)}&=\frac{A(n,\ell)}{B(n,\ell+1)},\label{eq:c21}\\
+A(n,\ell)X(n,\ell+1)-B(n,\ell)X(n,\ell)&=N(n,\ell).\label{eq:c22}
+\end{align}
+For $\alpha=0$:
+\begin{itemize}
+\item $X$ has degree $16$ in $\ell$;
+\item $A=4(\ell-4n-12)(\ell-n-2)^2$ and $B=\ell(\ell+2)(\ell-2n+1)$;
+\item $D=4(n+2)(n+3)(2n+1)(2n+3)(2n+5)\prod_{t=-1}^{4}(\ell-2n-t)$.
+\end{itemize}
+For $\alpha=\frac12$:
+\begin{itemize}
+\item $X$ has degree $29$ in $\ell$;
+\item $A=2(\ell-4n-16)(\ell-n-3)^2(2\ell-4n-13)$ and $B=\ell(\ell+2)(\ell-2n+1)^2$;
+\item $D=\frac1{256}(n+3)(n+4)^2\prod_{i=11,13,15,17}(4n+i)\prod_{t=-1}^{6}(\ell-2n-t)^2$.
+\end{itemize}
+With $G(n,\ell)=V_\alpha(n+r,\ell)B(n,\ell)X(n,\ell)/D(n,\ell)$, identities~\eqref{eq:c20}--\eqref{eq:c22} imply
+\begin{equation}\label{eq:tele}
+G(n,\ell+1)-G(n,\ell)=\sum_{j=0}^rp_j(n)\,U_\alpha(n+j,\ell).
+\end{equation}
+Indeed, $G(n,\ell+1)=\rho V\,B(\ell+1)X(\ell+1)/D(\ell+1)=V A(\ell)X(\ell+1)/D(\ell)$ by~\eqref{eq:c21}, and then~\eqref{eq:c22} and~\eqref{eq:c20} give the claim.
+
+\begin{lemma}[Integer points]\label{lem:int}
+Let $n\ge r+2$ be an integer and $0\le\ell\le n+r-1$. Then:
+\begin{enumerate}
+\item every $\ell$-dependent factor of $D(n,\ell)$, $D(n,\ell+1)$, $B(n,\ell+1)$, of the denominator of $\rho_\alpha(n+r,\ell)$ and of the denominators of the $c_j(n,\ell)$ is nonzero, and their $n$-only factors are positive;
+\item identity~\eqref{eq:tele} holds with all terms given by their defining finite formulas;
+\item $G(n,0)=0$ and $G(n,n+r)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The relevant $\ell$-dependent denominator factors are of three kinds:
+\begin{itemize}
+\item $\ell-2n-t$ with $t\ge-1$, which vanish only for $\ell\ge2n-1>n+r$;
+\item $\ell+1$ and $\ell+3$;
+\item $2(n+r)-2-\ell\ge n+r-1>0$.
+\end{itemize}
+The factor $\ell+1-2n+1$ of $B(n,\ell+1)$ vanishes only at $\ell=2n-2\ge n+r$.
+
+(2) Fix $\ell$ and replace $n$ by a complex variable $\nu$ near $n$, writing all factorials as $\Gamma$-values.
+For generic $\nu$, identity~\eqref{eq:tele} follows from~\eqref{eq:c20}--\eqref{eq:c22}.
+At $\nu=n$, every $\Gamma$ in a numerator of $U_\alpha(\nu+j,\ell)$ or $V_\alpha(\nu+r,\ell)$ has positive argument; they are $(m)!$, $(2m-1-\ell)!$ and $\Gamma(2m+\alpha+1)$ with $m\ge n$.
+Every $\Gamma$ in a denominator enters as the entire function $1/\Gamma$.
+By (1), the rational factors are finite at $\nu=n$.
+So both sides are continuous at $\nu=n$ and agree there with the integer-point definitions.
+In particular $U_\alpha(n+j,\ell)=0$ for $n+j\le\ell$, because $1/(n+j-1-\ell)!=0$.
+
+(3) $G(n,0)=0$ because $B(n,0)=0$.
+$G(n,n+r)=0$ because $V_\alpha(n+r,n+r)$ contains $\binom{n+r-1}{-1}=0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:comp}]
+For $n\ge r+2$, sum~\eqref{eq:tele} over $0\le\ell\le n+r-1$.
+By Lemma~\ref{lem:int}, the right side becomes $\sum_jp_j(n)s_\alpha(n+j)$, since the terms with $\ell\ge n+j$ vanish.
+The left side telescopes to $G(n,n+r)-G(n,0)=0$.
+The remaining indices $n=0,\dots,r+1$ are checked by exact evaluation, using the stated values $s_\alpha(0)$.
+\end{proof}
+
+\section{The common left multiple and the raw recurrence}
+
+Let $S$ be the shift, $Sf(n)=f(n+1)S$.
+The file \texttt{order7\_operator.json} supplies:
+\begin{itemize}
+\item multipliers $A_*=\sum_{i=0}^4A_i(n)S^i$ and $B_*=\sum_{i=0}^3B_i(n)S^i$;
+\item a polynomial $C(n)$ of degree $61$ whose coefficients are all positive;
+\item the operator $L=\sum_{k=0}^7p_k(n)S^k$ of degree $57$.
+\end{itemize}
+These satisfy
+\begin{equation}\label{eq:ore}
+A_*P=B_*Q=C(n)\,L,
+\end{equation}
+that is,
+\[
+\sum_iA_i(n)P_{k-i}(n+i)=\sum_iB_i(n)Q_{k-i}(n+i)=C(n)p_k(n)\qquad(0\le k\le7).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:rec}]
+By Proposition~\ref{prop:comp} and~\eqref{eq:ore}, $C(n)\,(Ls_0)(n)=(A_*Ps_0)(n)=0$ for every $n\ge0$, and similarly for $s_{1/2}$.
+Since $C(n)>0$ for $n\ge0$, we get $Ls_0=Ls_{1/2}=0$, hence $Lu=0$ by~\eqref{eq:uss}.
+Substituting $u_n=n!^4a(n)/(4n)!$ and multiplying by $M(n)\,(4n)!/n!^4$ gives $\sum_jr_j(n)a(n+j)=0$; here $M(n)$ is finite and nonzero for $n\ge0$.
+That the $r_j$ are integer polynomials of degree $63$, and that $r_7$ has positive coefficients, are finite checks.
+\end{proof}
+
+\section{Computer-assisted steps}
+\begin{center}
+\begin{tabular}{p{3.9cm}p{4.9cm}p{4.9cm}}
+\toprule
+Step & Nature of the check & Where\\
+\midrule
+Vieta relations~\eqref{eq:vieta} & identities in $\Q(a,b,c,d,E,s_1,s_2)$ & \texttt{kernel\_vieta9.py}\\
+Elimination~\eqref{eq:elim}, \eqref{eq:alg}, substitution~\eqref{eq:v} & polynomial identities & package \texttt{verify\_proof.py}\\
+Collapse: Lemma~\ref{lem:ctlog}, \eqref{eq:disc}, log-derivative & identities in $\Q(v,z)[\sqrt\Delta]$ & \texttt{collapse\_checks9.py}\\
+Certificates~\eqref{eq:c20}--\eqref{eq:c22} & identities in $\Q(n,\ell)$ & package; \texttt{sym9.py}; Lean (\texttt{native\_decide})\\
+Common multiple~\eqref{eq:ore} & $16$ identities in $\Q[n]$ & package; \texttt{ore9.py}; Lean\\
+Raw conversion & $8$ identities in $\Q[n]$ & package; \texttt{ore9b.py}; Lean\\
+Exceptional indices & finitely many exact sums & package; Lean\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shift quotients $c_j$ and $\rho_\alpha$ were re-derived independently from the $\Gamma$-form of $U_\alpha$.
+The certificates were then checked against these independent quotients, not the package's.
+None of the checks is sampled or modular.
+To replay, run \texttt{python verify\_proof.py} in \texttt{code/package} (about $5$\,s); see \texttt{code/README.md} for the independent scripts.
+
+\section{Independent verification}
+An independent count-vector dynamic program, using CRT over $34$ primes, computed $a(n)$ exactly for $n\le250$.
+\begin{itemize}
+\item It agrees with all $134$ terms of the OEIS b-file.
+\item The single sum~\eqref{eq:single} agrees for every $n\le250$.
+\item The order-$7$ recurrence holds for $0\le n\le243$, which uses every computed term.
+\item The positive formula~\eqref{eq:pos} agrees for $n\le30$.
+\item The component recurrences hold exactly for $n\le149$.
+\item The telescoping relation~\eqref{eq:tele}, including both endpoints, holds at every integer point with $r+2\le n\le39$.
+\end{itemize}
+
+\section{Formalization status}
+The Lean~4 library \texttt{P09\_A215562} contains the following.
+\begin{itemize}
+\item \emph{Definition and small values.} The sequence is defined from the OEIS text, and the values $a(0)$, $a(1)$ and $a(2)$ are computed from this definition.
+\item \emph{Verified polynomial arithmetic.} A small verified library of univariate and bivariate dense polynomials, with evaluation lemmas for sums, products and shifts.
+\item \emph{Certificates and Ore identities.} Identities~\eqref{eq:c20}--\eqref{eq:c22} in cleared form are proved for all $n,\ell\in\Q$ from an exact computation checked by \texttt{native\_decide}. The common multiple~\eqref{eq:ore} and the raw conversion are proved the same way.
+\item \emph{Fully proved steps.}
+\begin{itemize}
+\item the transport from~\eqref{eq:ore} to $Lu=0$, including $C(n)>0$;
+\item the conversion to the raw recurrence, including the factorial algebra;
+\item the identity $S(n)=\frac{(4n)!}{n!^4}u_n$.
+\end{itemize}
+\item \emph{Numerics.} The single sum against the full b-file, and the recurrence on the b-file and on~\eqref{eq:single} for $n\le200$.
+\item \emph{Counting and summation.} The height recurrence gives a factorization of the marked walk kernel. Two formal Lagrange inversions and diagonal extraction yield the positive sum. A constant-term identity and Euler's transformation give the single sum. Finite telescoping proves the two component recurrences, including the boundary terms.
+\end{itemize}
+
+\section{Prior art and attribution}
+The question was raised by Kauers and Koutschan~\cite{KK23}.
+The sequence is due to A.~P.~Heinz, and the b-file to Heinz and V.~Kotesovec.
+We found no previous recurrence, conjectural or proved, in the OEIS, on arXiv or in the solved-problem repositories we know of (November 2026).
+The tools are classical: the kernel method~\cite{BF02,BKKKKNW}, Lagrange inversion~\cite{EC2}, Euler's transformation~\cite{AAR}, and creative telescoping~\cite{Zeil91,AeqB}.
+
+\section*{Acknowledgements and disclosure}
+The proof was generated with AI assistance (GPT-6-Pro).
+It was independently checked with Claude: the derivation was re-done and independent code verified all certificates and numerics.
+All remaining errors are the author's responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{AAR} G.~E.~Andrews, R.~Askey and R.~Roy, \emph{Special Functions}, Cambridge University Press, 1999.
+\bibitem{BF02} C.~Banderier and P.~Flajolet, Basic analytic combinatorics of directed lattice paths, \emph{Theoret. Comput. Sci.} 281 (2002), 37--80.
+\bibitem{BKKKKNW} C.~Banderier, C.~Krattenthaler, A.~Krinik, D.~Kruchinin, V.~Kruchinin, D.~T.~Nguyen and M.~Wallner, Explicit formulas for enumeration of lattice paths: basketball and the kernel method, in: \emph{Lattice Path Combinatorics and Applications}, Developments in Mathematics, Springer, Cham, 2019, pp.~78--118. \url{https://arxiv.org/abs/1609.06473}
+\bibitem{KK23} M.~Kauers and C.~Koutschan, Some D-finite and some possibly D-finite sequences in the OEIS, arXiv:2303.02793, 2023.
+\bibitem{oeisA215561} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, Sequence A215561, \url{https://oeis.org/A215561}.
+\bibitem{oeisA215562} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, Sequence A215562, \url{https://oeis.org/A215562}.
+\bibitem{AeqB} M.~Petkov\v{s}ek, H.~S.~Wilf and D.~Zeilberger, \emph{A=B}, A K Peters, Wellesley, MA, 1996.
+\bibitem{EC2} R.~P.~Stanley, \emph{Enumerative Combinatorics, Vol.~2}, Cambridge University Press, 1999.
+\bibitem{Zeil91} D.~Zeilberger, The method of creative telescoping, \emph{J. Symbolic Comput.} 11 (1991), 195--204.
+\end{thebibliography}
+
+\end{document}

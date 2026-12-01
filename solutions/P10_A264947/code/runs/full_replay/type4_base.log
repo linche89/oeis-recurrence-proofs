@@ -1,0 +1,10 @@
+PASS all six original elliptic connection identities 4.276
+PASS original amplitude and initial exact reduction 9.481
+PASS exact derivative / Hermite identity 0 10.343
+PASS exact derivative / Hermite identity 1 11.672
+PASS exact derivative / Hermite identity 2 13.609
+PASS exact derivative / Hermite identity 3 16.327
+PASS exact derivative / Hermite identity 4 20.412
+PASS exact derivative / Hermite identity 5 26.186
+PASS final exact polynomial operator relation 26.706
+ALL EXACT CHECKS PASS; component order 6, t-degree 27 26.706

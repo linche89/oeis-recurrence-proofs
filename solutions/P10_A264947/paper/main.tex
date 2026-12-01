@@ -1,0 +1,397 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\wdeg}{wdeg}
+
+\title[Recurrences and lower bounds for A264947]{Explicit recurrences and lower bounds for balanced $4\times n$ arrays with no equal horizontal neighbours (OEIS A264947)}
+\date{\today}
+
+
+\begin{document}
+\begin{abstract}
+Let $a(n)$ count balanced $4\times n$ arrays with four colours, unequal horizontal neighbours and colours introduced in row-major order (OEIS A264947). We express $a(n)$ for $n\ge1$ as a sum of five spectral components. Their explicit integer-polynomial recurrences have orders $5,12,253,145,1$ and respective degrees $24,54,16,9,0$. All five leading coefficients are nonzero at every positive integer.
+
+We also give the coefficients of a single recurrence for $a(n)$ of order $41$ and degree $844$. Its largest integer coefficient in absolute value has $5101$ bits, and its leading coefficient has no nonnegative integer zero. The five originally listed operators have a least common left multiple of order $406$ over $\Q(n)$, of primitive degree between $7684$ and $8420$. We exclude every nonzero polynomial recurrence for $a(n)$, even on a tail, with order and degree both at most $50$, and every one with order at most $405$ and degree at most $4$. A finite-field diagonal certificate gives a lower bound of 30 for the minimal order, whose exact value remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For $n\ge1$ let $a(n)$ be the number of $4\times n$ arrays $(f_{r,c})$ with entries in $\{0,1,2,3\}$ such that
+\begin{itemize}
+\item every value occurs exactly $n$ times;
+\item $f_{r,c}\neq f_{r,c+1}$ for all rows $r$ and all $1\le c<n$;
+\item reading row by row, the values first appear in the order $0,1,2,3$.
+\end{itemize}
+This is OEIS A264947 \cite{oeisA264947}, with $a(1),a(2),a(3),\dots=1,60,3201,184740,\dots$. When $n\ge1$ every colour occurs, so the $4!$ renamings of colours act freely on the labelled arrays. Each orbit contains exactly one array satisfying the last condition. Hence
+\begin{equation}\label{eq:free}
+24\,a(n)=\#\{\text{labelled balanced arrays with proper rows}\}\qquad(n\ge1).
+\end{equation}
+Kauers and Koutschan \cite{KK23} proved that $a(n)$ is D-finite. Indeed it is a diagonal of a rational function: see \eqref{eq:CT} below, together with Lipshitz's theorem \cite{Lipshitz}. They listed the problem of finding a provable recurrence as open, since no recurrence, not even a conjectural one, was known. The $3\times n$ analogue A264946 has a recurrence of order $9$ and degree $13$ \cite{oeisA264946}.
+
+The five explicit recurrences in Theorem~\ref{thm:components} follow from a spectral decomposition, exact creative telescoping \cite{Zeilberger} on a closed algebraic $3$-cycle, and a geometric progression for the final component. Theorem~\ref{thm:exclusion} excludes small recurrences for the counting sequence itself. Theorem~\ref{thm:periodorder} uses the differential equations of the periods to reduce the shift orders. Theorem~\ref{thm:universal} treats common left multiples of the five tabulated operators. Appendix~\ref{sec:global} gives scalar formulas using their coefficients. The independent order-$41$ scalar recurrence and its verification are in Appendix~\ref{sec:actual41}.
+
+\subsection*{Conventions}
+The component recurrences hold at every $n\ge1$. We specify explicitly when a lower bound also applies to recurrences holding for all sufficiently large $n$. The convention $a(0)=1$ for the empty array does not enter the spectral formula \eqref{eq:pf}, which applies for $n\ge1$. Throughout, $S$ is the shift operator, $(Sc)(n)=c(n+1)$, and $(x)_k=x(x+1)\cdots(x+k-1)$.
+
+\section{Main results}
+
+Write a recurrence as $\sum_{j=0}^{r}c_j(n)\,u(n+j)=0$ with $c_j\in\Z[n]$ and $c_r\ne0$. Its \emph{order} is $r$ and its \emph{degree} is $\max_j\deg c_j$.
+
+\begin{theorem}[Spectral components]\label{thm:components}
+There are sequences $a^{(\sigma)}:\mathbb Z_{\ge1}\to\C$, indexed by $\sigma\in\{4,31,22,211,1111\}$, such that
+\[
+a(n)=a^{(4)}(n)+a^{(31)}(n)+a^{(22)}(n)+a^{(211)}(n)+a^{(1111)}(n)\qquad(n\ge1),
+\]
+and such that each $a^{(\sigma)}$ satisfies, for every $n\ge1$, the explicit recurrence $L_\sigma$ with integer polynomial coefficients described in Table~\ref{tab:components}. In every case the leading coefficient has no zero at any positive integer.
+\end{theorem}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+$\sigma$ & order & degree & base ODE & leading coefficient $c_r(n)$\\
+\midrule
+$4$ & $5$ & $24$ & $(6,27)$ & $(n{+}4)(n{+}5)^2(n{+}7)(n{+}12)(2n{+}13)P_{18}(n)$\\
+$22$ & $12$ & $54$ & $(6,64)$ & $-(n{+}11)(n{+}12)^2(n{+}14)(n{+}18)(n{+}19)P_{48}(n)$\\
+$31$ & $253$ & $16$ & $(16,263)$ & $-\kappa\,(2n{+}509)\prod_{i}(n+c_i)$, \ $248\le c_i\le260$\\
+$211$ & $145$ & $9$ & $(9,151)$ & $\kappa'(n{+}143)(n{+}144)(n{+}145)^2(n{+}146)\cdots(n{+}152)$\\
+$1111$ & $1$ & $0$ & --- & $1$, \ i.e.\ $u(n{+}1)+3u(n)=0$\\
+\bottomrule
+\end{tabular}
+\caption{The five component recurrences. ``Base ODE'' gives (order, degree) of the certified differential operator. Here $\kappa,\kappa'>0$, and $P_{18},P_{48}$ are integer polynomials such that every coefficient of $P_{18}(n+1)$, resp.\ $P_{48}(n+1)$, is positive. The coefficient arrays are in the folder \url{certificates/research/continuation_10_14/}, in the files \url{recurrence10/orbit4_recurrence_order5.json}, \url{spectral22/orbit22_recurrence_order12.json}, \url{spectral31/orbit31_recurrence_order253.json} and \url{combinatorics10/orbit211_recurrence_order145.json}.}\label{tab:components}
+\end{table}
+
+Given the component values at $n=1,\dots,r_\sigma$, Theorem~\ref{thm:components} computes $a(n)$ for all $n$. The full integer coefficient arrays are in the accompanying \texttt{certificates/} folder.
+
+\input{no-small-statements}
+
+\section{The spectral decomposition}\label{sec:spectral}
+
+\subsection{One row}
+Let $w=(w_1,w_2,w_3,w_4)$ be commuting variables, and let $W_n(w)$ be the sum of $w_{x_1}\cdots w_{x_n}$ over all words $x\in\{1,2,3,4\}^n$ with $x_i\ne x_{i+1}$ (Smirnov words \cite[Ex.~III.24]{FS}). Write $A,E,F,e_4$ for the elementary symmetric functions of $w$. The standard substitution $w_i\mapsto w_i/(1+w_i s)$ gives
+\[
+\sum_{n\ge0}W_ns^n=\Bigl(1-\sum_i\frac{w_is}{1+w_is}\Bigr)^{-1}
+=\frac{\prod_i(1+w_is)}{1-Es^2-2Fs^3-3e_4s^4}.
+\]
+We specialise $w_4=(w_1w_2w_3)^{-1}$, so that $e_4=1$. Let $\lambda_1,\dots,\lambda_4$ be the roots of $p(u)=u^4-Eu^2-2Fu-3$, so the denominator is $\prod_i(1-\lambda_is)$ and $\prod_i\lambda_i=-3$. The numerator has the same degree $4$ as the denominator, so the rational function has a constant polynomial part, namely $-1/3$. Away from the discriminant of $p$, partial fractions therefore give, \emph{for $n\ge1$ only},
+\begin{equation}\label{eq:pf}
+W_n=\sum_{i=1}^4b_i\lambda_i^n,\qquad
+b_i=\frac{A\lambda_i^2+2E\lambda_i+3F+4/\lambda_i}{p'(\lambda_i)}.
+\end{equation}
+The weights satisfy the resultant identity
+\begin{equation}\label{eq:prodb}
+\prod_{i=1}^4b_i=-\frac{V(w)^2}{3\disc(p)},\qquad V(w)=\prod_{i<j}(w_i-w_j).
+\end{equation}
+
+\subsection{Four rows}
+The constant term in $w_1,w_2,w_3$ of $W_n^4$ counts ordered $4$-tuples of proper rows whose union is balanced. A monomial $w^{\alpha}$ of total degree $4n$ is constant after the specialisation iff $\alpha=(n,n,n,n)$. By \eqref{eq:free},
+\begin{equation}\label{eq:CT}
+24\,a(n)=\CT_{w_1,w_2,w_3}\,W_n(w)^4\qquad(n\ge1).
+\end{equation}
+Expanding $(\sum_ib_i\lambda_i^n)^4$ by the multinomial theorem and grouping by multiplicity type gives $W_n^4=\sum_\sigma U_{\sigma,n}$, where
+\begin{align*}
+U_{4,n}&=\textstyle\sum_ib_i^4(\lambda_i^4)^n, &
+U_{31,n}&=4\textstyle\sum_{i\ne j}b_i^3b_j(\lambda_i^3\lambda_j)^n,\\
+U_{22,n}&=6\textstyle\sum_{i<j}b_i^2b_j^2(\lambda_i\lambda_j)^{2n}, &
+U_{211,n}&=12\textstyle\sum_{i\ne j}\bigl(\prod_ab_a\bigr)\frac{b_i}{b_j}\bigl(-3\lambda_i/\lambda_j\bigr)^n,\\
+U_{1111,n}&=24\bigl(\textstyle\prod_ab_a\bigr)(-3)^n.
+\end{align*}
+For type $211$ we used $\lambda_i^2\lambda_k\lambda_l=-3\lambda_i/\lambda_j$ when $\{i,j,k,l\}=\{1,2,3,4\}$. The quotient $b_i/b_j$ abbreviates the polynomial product with the factor $b_j$ removed and $b_i$ doubled.
+
+Each $U_{\sigma,n}$ is symmetric in the roots, hence a rational function of $w_1,w_2,w_3$. In general it is \emph{not} a Laurent polynomial: poles along root collisions cancel only in the sum. So the "constant term" of an individual $U_{\sigma,n}$ has to be defined by an integral over a fixed cycle that avoids the poles.
+
+\subsection{Admissible tori and the root cover}
+Let $\mathcal F$ be any finite set of nonzero Laurent polynomials in $w_1,w_2,w_3$. Choose an integer weight vector $v$ outside the finitely many hyperplanes on which two monomials of some $f\in\mathcal F$ have equal weight. On $\T_R=\{|w_i|=R^{v_i}\}$, for $R$ large, each $f\in\mathcal F$ is dominated by a single monomial and so has no zero. We call such $\T_R$ \emph{admissible for $\mathcal F$}. Algebraic denominators (involving the $\lambda_i$, $\sqrt{\disc}$, and so on) are handled by putting their field norms into $\mathcal F$.
+
+We take for $\mathcal F$ the discriminant of $p$ together with the norms of all denominators that occur in the four certificates of Section~\ref{sec:certs}. Then the preimage $\widetilde\T$ of $\T_R$ in the Galois cover $Y\to(\C^*)^3$ that orders the four roots $\lambda_i$ is unramified over $\T_R$. It is therefore a closed real $3$-manifold on which every function in the certificates is regular. Put $\Omega=\frac{dw_1}{w_1}\wedge\frac{dw_2}{w_2}\wedge\frac{dw_3}{w_3}$ and define
+\begin{equation}\label{eq:component}
+a^{(\sigma)}(n)=\frac{1}{24(2\pi i)^3}\int_{\T_R}U_{\sigma,n}\,\Omega\qquad(n\in\Z).
+\end{equation}
+Since $W_n^4$ is a Laurent polynomial, $\sum_\sigma a^{(\sigma)}(n)$ is the constant term \eqref{eq:CT} for $n\ge1$. This proves the first assertion of Theorem~\ref{thm:components}.
+
+\begin{remark}\label{rem:torus}
+The individual $a^{(\sigma)}(n)$ may depend on the choice of admissible torus. Only their sum does not. The recurrences below hold for the components defined by \emph{any} admissible torus, because the argument of \S\ref{sec:mellin} uses only that the cycle is closed and avoids the poles. This dependence on the torus does not affect Theorem~\ref{thm:components}.
+\end{remark}
+
+By symmetry of the cover, the integral of a trace equals a fixed integer multiple of the integral over $\widetilde\T$ of a single branch. For example, $\int_{\T_R}U_{4,n}\Omega=\frac{4}{24}\int_{\widetilde\T}b_1^4\lambda_1^{4n}\Omega$. Constant factors do not affect annihilating recurrences.
+
+\subsection{Normalised coordinates}
+For each type we introduce coordinates $(X,y,t)$ on the cover in which the spectral eigenvalue becomes $t^{-1}$.
+
+\emph{Type 4.} Put $u=\lambda_1$, $t=u^{-4}$, $A=uX$, $F=u^3y$, and $E=u^2(1-2y-3t)$. The last relation is $p(u)=0$. The normalised colours $w_i/u$ are the roots of $s^4-Xs^3+(1-2y-3t)s^2-ys+t$. With $\Delta$ its discriminant, $V(w)=u^6\sqrt\Delta$, and a direct computation gives
+\begin{equation}\label{eq:jac4}
+\frac{dA\wedge dE\wedge dF}{V(w)}=\frac{1+y+3t}{2}\,\frac{dX\wedge dy\wedge dt}{t\sqrt\Delta},\qquad
+b_1=\frac{X+2-y-2t}{2(1+y+3t)}.
+\end{equation}
+Since $\Omega=dA\wedge dE\wedge dF/V(w)$ up to sign, the type-4 integrand is $\frac14 t^{-n}\,h_4\,\frac{dX\wedge dy}{\sqrt\Delta}\wedge\frac{dt}{t}$, where $h_4=(X+2-y-2t)^4/(2(1+y+3t))^3$.
+
+\emph{Type 31.} Put $u=\lambda_1$ and $r=\lambda_2/\lambda_1$. The two root conditions give $E/u^2=e:=1+r+r^2+3z/r$ and $F/u^3=f:=-(1+r)(r+3z/r)/2$, with $z=u^{-4}$. The eigenvalue $u^4r$ equals $t^{-1}$ for $t=z/r$. In the coordinates $(X,r,t)$,
+\begin{equation}\label{eq:jac31}
+\frac{dA\wedge dE\wedge dF}{V(w)}=\frac{J}{4}\,\frac{dX\wedge dr\wedge dt}{t\sqrt\Delta},\qquad J=\frac{(r-1)(r-3t+2)(2r^2+r-3t)}{2r}.
+\end{equation}
+The amplitude is $h_{31}=J\,b_1^3b_r$.
+
+\emph{Types 22 and 211.} The analogous coordinates are given by the following.
+\begin{itemize}
+\item Type 22: $\mu^2=\lambda_i\lambda_j$, $t=\mu^{-4}$, $q=(\lambda_i+\lambda_j)/\mu$, and then $y=q^2$, $X=U/q$, which quotients the sign symmetry.
+\item Type 211: $u$ the doubled root, $r u$ the omitted root, $t=-r/3$.
+\end{itemize}
+The amplitudes, which use \eqref{eq:prodb}, are recorded in the certificate files together with their full Jacobians. No factor depending on $t$ is dropped.
+
+We verified \eqref{eq:pf}, \eqref{eq:prodb}, \eqref{eq:jac4} and \eqref{eq:jac31} independently by symbolic and high-precision numerical computation (\S\ref{sec:indep}). The type-22 and type-211 Jacobians are recomputed from the definitions by the package checkers.
+
+\section{From exact differential identities to recurrences}\label{sec:mellin}
+
+\begin{lemma}[Mellin integration by parts]\label{lem:mellin}
+Let $\Gamma$ be a closed $3$-cycle on which $\phi$ and all forms below are regular. Let
+\[
+c(n)=\int_\Gamma t^{-n}\phi\;dX\wedge dy\wedge\frac{dt}{t}.
+\]
+Suppose that, in the algebraic function field containing $\phi$,
+\begin{equation}\label{eq:telescoper}
+\sum_{k=0}^{K}p_k(t)\,\partial_t^k\bigl(\phi\,dX\wedge dy\bigr)=d_{X,y}\beta,\qquad p_k(t)=\sum_mp_{k,m}t^m\in\Q[t],
+\end{equation}
+with $\beta$ a $1$-form in $dX,dy$ that is regular on $\Gamma$. Then for every integer $n$,
+\[
+\sum_{k,m}p_{k,m}\,(n+1-m)_k\;c(n+k-m)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $d_{X,y}\beta\wedge dt=d(\beta\wedge dt)$. Hence $t^{-n-1}d_{X,y}\beta\wedge dt=d\bigl(t^{-n-1}\beta\wedge dt\bigr)$ is exact and integrates to $0$. For $g$ regular on $\Gamma$ and any integer $e$,
+\[
+t^{e}\,\partial_tg\,dX\wedge dy\wedge dt=d\bigl(t^eg\,dX\wedge dy\bigr)-e\,t^{e-1}g\,dX\wedge dy\wedge dt .
+\]
+Iterating $k$ times converts $t^{m-n-1}\partial_t^k\phi$ into $(-1)^k\partial_t^k(t^{m-n-1})\,\phi=(n+1-m)_k\,t^{m-n-k-1}\phi$ modulo exact forms. The last expression is the integrand of $c(n+k-m)$. No product structure of $\Gamma$ is used. Since $t\neq0$ on $\Gamma$, the identity holds for all $n\in\Z$.
+\end{proof}
+
+The resulting recurrence is nonzero whenever the operator is nonzero. In the top derivative order $k$, distinct monomials of $p_k$ give distinct shifts with coefficient of degree exactly $k$ in $n$. Reindexing by the smallest shift gives a forward recurrence that holds for all integers, in particular for all $n\ge1$. Exactly the same argument with $\theta=t\,\partial_t$ and the measure $dt/t$ gives, for an operator $\sum_{k,m}q_{k,m}t^m\theta^k$,
+\begin{equation}\label{eq:theta}
+\sum_{k,m}q_{k,m}\,(n-m)^k\,c(n-m)=0 .
+\end{equation}
+
+\subsection{Ore compression (types 4 and 22)}
+For type 4, the base ODE $L$ (order $6$, degree $27$) gives through Lemma~\ref{lem:mellin} a recurrence of order $23$. Let $L_\theta$ be its primitive Euler form. A second operator $Q$ has $\theta$-order $24$ and $t$-degree $5$. The certificate supplies integer polynomials $S,N_0,\dots,N_{18}$ with
+\begin{equation}\label{eq:ore}
+S^{19}\,Q=\sum_{j=0}^{18}N_j\,S^j\,\theta^j\,L_\theta\qquad\text{in }\Z[t]\langle\theta\rangle,\quad \theta f=f\theta+tf'.
+\end{equation}
+The right side maps $\phi\,dX\wedge dy$ to an $X,y$-exact form, because $\theta$ and multiplication by functions of $t$ preserve $X,y$-exactness. Multiplying by $S^{-19}$, which depends on $t$ alone, preserves exactness and only adds the zeros of $S$ to the finite list $\mathcal F$. So $Q$ annihilates the period modulo exact forms. Applying \eqref{eq:theta} with $n\mapsto n+5$ gives the order-5 recurrence of Table~\ref{tab:components}, $\sum_{j=0}^5\bigl(\sum_kq_{k,5-j}(n+j)^k\bigr)a^{(4)}(n+j)=0$, after removal of the integer content. Type 22 is analogous: from a $\theta$-operator of order $54$ and degree $12$ one obtains the order-12 recurrence.
+
+\subsection{Types 31 and 211}
+The base operators have orders $16$ and $9$ and degrees $263$ and $151$. Lemma~\ref{lem:mellin} converts them directly into the recurrences of orders $253$ (Mellin shifts $-247,\dots,6$) and $145$ of Table~\ref{tab:components}.
+
+\subsection{Leading coefficients}
+For all four nontrivial components, every coefficient of $c_{\sigma,r_\sigma}(n+1)$ has the same strict sign. So $c_{\sigma,r_\sigma}(n)\ne0$ for all $n\ge1$. Each component is then determined by its first $r_\sigma$ values, and the solution space on $n\ge1$ has dimension exactly $r_\sigma$. The fifth component is $\kappa(-3)^n$ with $\kappa=\CT(\prod_ab_a)$, and it satisfies $(S+3)a^{(1111)}=0$. This completes the proof of Theorem~\ref{thm:components}, modulo the certificates of \S\ref{sec:certs}.
+
+\input{no-small-proofs}
+
+\section{Computer-assisted steps}\label{sec:certs}
+
+The component proofs use exact polynomial and rational-function identities. A nonzero determinant in a finite field certifies the integer exclusion minors and the lower bound on the generic rank. The degree and row-degree arguments specify their field and use specialization to transfer the stated inequalities to characteristic zero. Table~\ref{tab:replay} records the original package checks.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{3.2cm}p{7.3cm}r@{}}
+\toprule
+check & what is certified (exact) & time\\
+\midrule
+\texttt{type4\_base} & discriminant, connection identities over $\Q(y,t)[X]$, amplitude, initial $X$-reduction, 6 Hermite steps, the final operator relation (order $6$, degree $27$) & 27 s\\
+\texttt{type4\_optimized} & Ore identity \eqref{eq:ore} in $\Z[t]\langle\theta\rangle$; Mellin conversion; leading coefficient positive after $n\mapsto n+1$ & 1 s\\
+\texttt{type22\_base} & same chain for type 22 (order $6$, degree $64$), including the full Jacobian & 35 s\\
+\texttt{type22\_optimized} & all stored Ore multipliers; order-12 Mellin coefficients; nonsingularity & 68 s\\
+\texttt{type31\_base} & full amplitude and Jacobian; all $16$ derivative identities; order-16 operator & 84 s\\
+\texttt{type31\_mellin} & regenerates the order-253 recurrence; compares every coefficient & $<$1 s\\
+\texttt{type211\_base} & full amplitude and Jacobian over $\Z[t,z]$; order-9 operator & 67 s\\
+\texttt{type211\_mellin} & regenerates the order-145 recurrence & 4 s\\
+\texttt{shared\_22\_211},\newline \texttt{shared\_211\_31} & exact order-4 common right factors (rank upper bound) & 6 s, 167 s\\
+\texttt{global\_scalar\_}\newline\texttt{structure} & reconstruction of the global inputs; 9 kernel directions; $406\times406$ minor; small exact instances of the coefficient formula & 5 s\\
+\texttt{minor\_*} & exclusion determinants (numpy and C++) & 3--9 s\\
+\texttt{counting\_prefix} & two counting programs against the tables, $n\le32$ & 1 s\\
+\bottomrule
+\end{tabular}
+\caption{Replay of the package checkers (all PASS; 32-core Windows machine).}\label{tab:replay}
+\end{table}
+
+\subsection*{Why the symbolic checks certify identities}
+The base checkers manipulate the rational functions symbolically with SymPy, either over $\Q(t)[y]$ or fraction-free over $\Z[t,z]$. They assert that the residuals are the zero polynomial; there is no substitution of sample points. The Ore and Mellin checkers multiply integer polynomials exactly. Every identity therefore holds as an identity of rational functions, which is what Lemma~\ref{lem:mellin} requires.
+
+\subsection*{Reproduction}
+From the folder \texttt{P10\_A264947}, run
+\begin{center}\texttt{python code/replay\_package.py --proofs --lower-bounds --diagnostics}\end{center}
+This takes about 10 minutes. The launcher works around two environment problems:
+\begin{itemize}
+\item a missing \texttt{gmpxx.h}, replaced by a minimal header implemented with the C library \texttt{libgmp};
+\item a Windows DLL-search issue, which could crash the compiled checkers.
+\end{itemize}
+It leaves every package file byte-identical and checks the package's own SHA-256 manifests.
+
+\section{Independent verification}\label{sec:indep}
+The following checks used code written independently of the package.
+\begin{itemize}
+\item \emph{Counting.} Proper single-row words are counted by content via a DP. Two-row convolutions $G_2(d)=\sum_{c+c'=d}N(c)N(c')$ give $24a(n)=\sum_dG_2(d)G_2(n\mathbf 1-d)$. Running this modulo $13$ primes and combining by CRT gives the exact $a(1..80)$, which agree with all $80$ terms of the OEIS b-file. Modulo $10^9+7$ the computation agrees with the package table for $n\le124$.
+\item \emph{Decomposition and recurrences against the sequence.} The basis solutions of the five recurrences span a space of dimension $405$ on $n\ge1$ modulo $p$. The sequence $a(n)\bmod p$ lies in this span for $n\le1000$ ($p=10^9+7$) and for $n\le1480$ ($p=65521$), with $595$ and $1075$ surplus equations. A one-unit perturbation of a single term is detected. The dimension $405$ matches the observed specialisation of $W$ at $n=1$. It is smaller than the generic rank because of finitely supported common solutions caused by trailing-coefficient zeros, and it does not affect the theorems.
+\item \emph{Bridge formulas.} \eqref{eq:pf} and \eqref{eq:prodb} were checked numerically to $10^{-38}$. The Jacobians \eqref{eq:jac4} and \eqref{eq:jac31} and the type-31 root conditions were checked symbolically.
+\item \emph{Exclusion.} Independent calculations give determinants $41887$ and $33019$ modulo $65521$ for the original $1406\times1406$ evaluation matrices of bidegrees $(36,37)$ and $(37,36)$, respectively. These give a second check on the two smaller rectangles contained in Theorem~\ref{thm:exclusion}.
+\end{itemize}
+
+\section{Formalization status}
+The Lean~4 library \texttt{P10\_A264947} proves the order-$41$, degree-$844$ recurrence of Theorem~\ref{thm:actual41} for the original array count $a(n)$ at every $n\ge1$.
+\begin{itemize}
+\item Sorting the colors by first occurrence gives the factor $24$. A four-state proper-row transfer computes $a(1),\ldots,a(52)$ from the array definition by extracting the balanced coefficient in radix $4n+1$, with $8n+1$ bits per coefficient.
+\item Fourier coefficient extraction expresses $a(n)$ as the sum of the five spectral components on one admissible torus. Lean proves the four nongeometric component recurrences by pulling back the differential forms to this torus, applying Stokes' theorem to their primitives and taking Mellin moments. The fifth component is a geometric progression.
+\item For each of types $31$ and $211$, inverse Mellin transformation takes the compact order-$20$ shift operator to an Euler differential operator. Cleared coefficient identities in $\Z[t]$ prove that each new operator is a left multiple of the original differential operator. For type $22$, polynomial pseudo-division of the two operator tables verifies the analogous identity independently of the $54$~MB multiplier file.
+\item Lean verifies the seven Ore right-factor identities in Appendix~\ref{sec:actual41}, an exact rational right inverse for the eight observations, and the vanishing of these observations on the $20$ kernel generators. Together with the component equations and the literal initial counts, these checks prove the stated recurrence. The $40$ tabulated prefix residuals are checked independently, and Lean proves $p_{41}(n)\ne0$ for every $n\ge0$.
+\item Lemma~\ref{lem:symnil}, Proposition~\ref{prop:gram}, Lemma~\ref{lem:prop} and formal reality of $\Z[n]$ give the formalized order-$416$ Gram recurrence of Appendix~\ref{sec:global}.
+\item The order-$41$ recurrence identifies the archived residues through $n=1480$ with the array counts. Two full ranks modulo $65521$ exclude recurrences valid at every positive index in the bidegree boxes $(36,37)$ and $(37,36)$. The library uses \texttt{native\_decide} for finite computations, including checks of the orders, degrees and leading-coefficient signs of the component recurrences.
+\end{itemize}
+The larger exclusions for eventual recurrences in Theorem~\ref{thm:exclusion}, the degree bounds for the least common left multiple and the minimal-order lower bound of $30$ retain their separate proofs and certificates in this paper.
+
+\section{Prior art and attribution}
+The D-finiteness of $a(n)$ and the open problem are due to Kauers and Koutschan \cite{KK23}. As of 2026-11-28 the OEIS entry \cite{oeisA264947} lists no recurrence. Searches of arXiv and of recent collections of OEIS proofs found no earlier recurrence. The spectral and Mellin approach and all certificates were produced in an AI-assisted research package. This paper reorganises and tightens that argument and adds independent checks.
+
+\section*{Acknowledgements and disclosure}
+The original component certificates were generated with assistance from GPT-6-Pro. Claude (Anthropic) contributed independent counting code, span tests, symbolic checks and a Lean formalisation of the linear algebra. The later bounds have separate proofs and reproducible witnesses in Section~\ref{sec:nosmall}.
+
+\appendix
+\section{An optional scalar certificate}\label{sec:global}
+
+The component arrays give two finite formulas for scalar recurrences at every
+positive integer. A specified minor gives a formula of order \(406\);
+the Gram construction gives another of order \(416\).
+Their expanded characteristic-zero coefficient lists remain uncomputed.
+
+\begin{theorem}[Finite scalar formula]\label{thm:scalar}
+Let $c_{\sigma,j}(n)$ and $r_\sigma$ be the coefficients and orders from Theorem~\ref{thm:components}. Put $R=416=\sum_\sigma r_\sigma$ and $d=103=\sum_\sigma\max_j\deg c_{\sigma,j}$. Let $D(n)=\prod_\sigma c_{\sigma,r_\sigma}(n)$ and $B(n)=\prod_{s=0}^{415}D(n+s)$. Let $W(n)$ be the $417\times416$ matrix of \eqref{eq:W}, let $G=WW^{\mathsf T}$ and $\chi(z)=\det(zI-G)\in\Z[n][z]$, and let
+\[
+q(z)=\frac{\chi(z)}{z\cdot\gcd_z(\chi,\partial_z\chi)}\qquad(\text{monic gcd in }\Q(n)[z]),
+\qquad
+(P_0,\dots,P_{416})^{\mathsf T}=B\cdot q(G)\,e_{416}.
+\]
+Then $P_\ell\in\Z[n]$ and $P_{416}\not\equiv0$, and
+\[
+\sum_{\ell=0}^{416}P_\ell(n)\,a(n+\ell)=0\qquad\text{for every integer }n\ge1.
+\]
+Moreover $\deg P_\ell\le(2R^2+R)d=35\,692\,384$.
+\end{theorem}
+
+\subsection{Cleared state}
+For each $\sigma$, let $u_\sigma(n)=(a^{(\sigma)}(n),\dots,a^{(\sigma)}(n+r_\sigma-1))$, and let $u(n)\in\C^{416}$ be their concatenation. Let $A(n)$ be the block-diagonal matrix whose $\sigma$-block has $D(n)$ on the superdiagonal and last row
+\[
+\Bigl(-c_{\sigma,j}(n)\prod_{\tau\ne\sigma}c_{\tau,r_\tau}(n)\Bigr)_{0\le j<r_\sigma}.
+\]
+The block for $1111$ is $1\times1$. Let $v$ be the row vector that adds the first coordinates of the blocks. Then, \emph{with no division},
+\begin{equation}\label{eq:W}
+\begin{gathered}
+A(n)u(n)=D(n)u(n+1),\qquad
+W_\ell(n):=\Bigl(\prod_{s=\ell}^{415}D(n+s)\Bigr)\,vA(n+\ell-1)\cdots A(n),\\
+W_\ell(n)u(n)=B(n)\,a(n+\ell)
+\end{gathered}
+\end{equation}
+for $0\le\ell\le416$ and every integer $n\ge1$. Here we used $vu(m)=\sum_\sigma a^{(\sigma)}(m)=a(m)$ for $m\ge1$. These are polynomial identities that hold even where a leading coefficient vanishes. Entries of $A$ have degree $\le103$ and entries of $W$ have degree $\le42\,848$.
+
+\subsection{A specified cofactor certificate of order 406}
+Order the columns of \(W\) in the five blocks \(4,31,22,211,1111\),
+starting at column zero. Let \(J\) contain every column except \(269\)
+and \(407,\ldots,415\), and take just rows \(0,\ldots,406\). Define
+\[
+ C_\ell(n)=(-1)^\ell
+ \det W_{\{0,\ldots,406\}\setminus\{\ell\},\,J}(n),
+ \qquad 0\le\ell\le406 .
+\]
+At \(n=1000\) modulo \(134217689\), the determinant on rows
+\(0,\ldots,405\) of the \emph{unscaled} observation matrix \(W/B\)
+on \(J\) is \(103374096\). In particular \(C_{406}\ne0\).
+Theorem~\ref{thm:universal} gives generic rank \(406\), so the selected
+columns span all columns of this truncated matrix. Cofactor expansion
+shows that the row \(C\) kills the selected columns and hence all of them.
+Equation~\eqref{eq:W} and \(B(n)\ne0\) for \(n\ge1\) give
+\(\sum_{\ell=0}^{406} C_\ell(n)a(n+\ell)=0\) at every such \(n\).
+The primitive common operator is obtained by removing the polynomial
+and numerical content from this vector and fixing its sign.
+
+\subsection{The Gram construction}
+Let $K=\Q(n)$. It is formally real: a vanishing sum of squares of rational functions has all terms zero, as one sees by evaluating at real points.
+
+\begin{lemma}\label{lem:symnil}
+Over a subring of a formally real field, a symmetric nilpotent matrix is zero.
+\end{lemma}
+\begin{proof}
+If $T$ is symmetric and $T^2=0$, then $0=(T^2)_{ii}=\sum_jT_{ij}^2$, so $T=0$. If $S$ is symmetric with $S^e=0$, choose $2^k\ge e$. Then $S^{2^k}=0$, and applying the first statement repeatedly to the symmetric matrices $S^{2^{k-1}},\dots,S$ gives $S=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:gram}
+Let $R$ be a subring of a formally real field, $W\in R^{N\times k}$, $G=WW^{\mathsf T}$, and let $q\in R[z]$ satisfy $\chi_G\mid(zq)^e$ for some $e$.
+\begin{enumerate}
+\item $Gq(G)=0$ and $W^{\mathsf T}q(G)=0$.
+\item If moreover $q(0)\ne0$, and some $x$ with $W^{\mathsf T}x=0$ has $x_l\ne0$, then $q(G)_{ll}\ne0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Cayley--Hamilton, $(Gq(G))^e=0$. The matrix $Gq(G)$ is a polynomial in the symmetric matrix $G$, hence symmetric. By Lemma~\ref{lem:symnil}, $Gq(G)=0$. Put $M=q(G)$, which is symmetric. Then $(W^{\mathsf T}M)^{\mathsf T}(W^{\mathsf T}M)=M\,GM=0$. The diagonal entries of the left side are sums of squares, so $W^{\mathsf T}M=0$.
+
+(2) Write $q(z)=q(0)+z\,r(z)$. Then $M=q(0)I+Gr(G)$. Since $GM=MG=0$, we get $M^2=q(0)M$. Also $Gx=W(W^{\mathsf T}x)=0$, so $Mx=q(0)x$. If $M_{ll}=0$, then $0=q(0)M_{ll}=(M^2)_{ll}=\sum_jM_{lj}^2$, so row $l$ of $M$ vanishes. But then $(Mx)_l=0\ne q(0)x_l$, a contradiction.
+\end{proof}
+
+\begin{lemma}[First dependence propagates]\label{lem:prop}
+Let $\sigma$ be a ring endomorphism of a field $K$, let $C\in K^{k\times k}$, and let $H_j\in K^k$ satisfy $H_{j+1}=\sigma(H_j)\,C$. Then $H_k\in\operatorname{span}_K(H_0,\dots,H_{k-1})$.
+\end{lemma}
+\begin{proof}
+The vectors $H_0,\dots,H_k$ are dependent. Let $m\le k$ be minimal with $H_0,\dots,H_m$ dependent. Then $H_m=\sum_{i<m}\alpha_iH_i$. If $H_j=\sum_{i<m}\beta_iH_i$ for some $j\ge m$, then $H_{j+1}=\sum_{i<m}\sigma(\beta_i)H_{i+1}$, and every term lies in $\operatorname{span}(H_0,\dots,H_{m-1})$, the term $H_m$ included. By induction $H_k$ lies in this span.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scalar}]
+Apply Lemma~\ref{lem:prop} with $\sigma:n\mapsto n+1$, $C=A/D$ and $H_j=W_j/B=vC(n+j-1)\cdots C(n)$. It gives a vector $x\in K^{417}$ with $W^{\mathsf T}x=0$ and $x_{416}=1$. Clearing denominators puts $x$ in $\Z[n]^{417}$ with $x_{416}\ne0$.
+
+The polynomial $\chi$ is monic in $\Z[n][z]$. By Gauss's lemma ($\Z[n]$ is integrally closed), its monic gcd with $\chi'$, its squarefree part $\psi=\chi/\gcd(\chi,\chi')$, and $q=\psi/z$ all lie in $\Z[n][z]$. Here $z\mid\psi$ because $G$ is singular ($417>416$). Every irreducible factor of $\chi$ occurs in $\psi$ with multiplicity at most $417$, so $\chi\mid\psi^{417}=(zq)^{417}$. Since $\psi$ is squarefree, $q(0)\ne0$.
+
+Proposition~\ref{prop:gram} with $p=q(G)e_{416}$ gives $W^{\mathsf T}p=0$ and $p_{416}\ne0$. With $P=Bp$ and \eqref{eq:W},
+\[
+\sum_\ell P_\ell(n)a(n+\ell)=\sum_\ell p_\ell(n)W_\ell(n)u(n)=(W^{\mathsf T}p)(n)\cdot u(n)=0\qquad(n\ge1).
+\]
+Here $W^{\mathsf T}p=0$ is an identity in $\Z[n]$, so it holds at every integer.
+
+For the degree bound, give $n$ weight $1$ and $z$ weight $w=2Rd=85\,696$. Entries of $G$ have degree $\le w$, so $\chi$ has weighted degree exactly $417w$. Weighted degrees add on products, and a monic factor of $z$-degree $s$ has weighted degree $\ge sw$. Hence the weighted degree of each monic factor in $\chi=\gcd\cdot z\cdot q$ equals $w$ times its $z$-degree. So every term $q_j(n)G^j$ has $n$-degree $\le416w$, and $\deg P_\ell\le416w+416\cdot103=35\,692\,384$.
+
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:gram} uses only $\chi\mid(zq)^e$ and $q(0)\ne0$. The simpler choice $q=\chi/z^{s}$, where $s$ is the multiplicity of $0$ as a root of $\chi$, also satisfies both, with $e=s+1$. The Lean formalisation uses this choice.
+\end{remark}
+
+\input{actual41-proof}
+
+\begin{thebibliography}{9}
+\bibitem{KK23} M.~Kauers and C.~Koutschan, \emph{Some D-finite and some possibly D-finite sequences in the OEIS}, arXiv:2303.02793 (2023).
+\bibitem{oeisA264947} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A264947, \url{https://oeis.org/A264947}.
+\bibitem{oeisA264946} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A264946, \url{https://oeis.org/A264946}.
+\bibitem{Lipshitz} L.~Lipshitz, \emph{The diagonal of a D-finite power series is D-finite}, J.~Algebra \textbf{113} (1988), 373--378.
+\bibitem{Stanley} R.~P.~Stanley, \emph{Differentiably finite power series}, European J.~Combin.\ \textbf{1} (1980), 175--188.
+\bibitem{Zeilberger} D.~Zeilberger, \emph{A holonomic systems approach to special functions identities}, J.~Comput.\ Appl.\ Math.\ \textbf{32} (1990), 321--368.
+\bibitem{FS} P.~Flajolet and R.~Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009.
+\end{thebibliography}
+
+\end{document}

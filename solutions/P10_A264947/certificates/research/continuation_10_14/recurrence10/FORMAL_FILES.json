@@ -1,0 +1,74 @@
+{
+  "preferred_recurrence": "orbit4_recurrence_order5.json",
+  "replay": [
+    "python verify_orbit4.py",
+    "python verify_small_operator_fractionfree.py orbit4 24 5"
+  ],
+  "files": [
+    {
+      "file": "orbit4_proof.md",
+      "bytes": 11865,
+      "sha256": "e83a6b43abb52272d06422abae393b850fd612263fbc19f183d3fef68532fc9d"
+    },
+    {
+      "file": "orbit4_connection.py",
+      "bytes": 1407,
+      "sha256": "6171792202c3ec55fda94aeaf8ee21fcc2ab93ec5e6eb46f5b3bed0a114c1587"
+    },
+    {
+      "file": "orbit4_connection.json",
+      "bytes": 21298,
+      "sha256": "cf2333274c1c0ba8f153219810e5ad52ff4251b80ebb338e794706ba6f555c13"
+    },
+    {
+      "file": "orbit4_operator.json",
+      "bytes": 4951,
+      "sha256": "8ade65bfc206870ecac8cf69750274b32ba70e01301ed0dece9687bf4fbf8389"
+    },
+    {
+      "file": "orbit4_certificate.json",
+      "bytes": 439202,
+      "sha256": "791500b2c2ab1898fd243cfec46ad37d34538799adb572809595c58818671ada"
+    },
+    {
+      "file": "verify_orbit4.py",
+      "bytes": 4224,
+      "sha256": "e62441b0e8085618e03439eec0c620a867eed7942e8716bba2bed86707b49a07"
+    },
+    {
+      "file": "orbit4_mellin.py",
+      "bytes": 2008,
+      "sha256": "0564c7d495c109647f21bb29f974f014801b6aafa063c72c210b9dfa3c0ef074"
+    },
+    {
+      "file": "orbit4_recurrence.json",
+      "bytes": 6307,
+      "sha256": "77e8831fd51d35aaed144aa26297517699441c2b7448bae38fefb27c539941f0"
+    },
+    {
+      "file": "orbit4_small_24_5.json",
+      "bytes": 5324,
+      "sha256": "e6423ce5d4dda0b2a601d550caeca87fc1dc63e3824a9860ece9c53136846d2b"
+    },
+    {
+      "file": "orbit4_small_24_5_multiplier.json",
+      "bytes": 761656,
+      "sha256": "f5bc7f5edf0a6cf2083da705db664bad1f6692e23d62233f61e11fe2ebb4695a"
+    },
+    {
+      "file": "orbit4_recurrence_order5.json",
+      "bytes": 7003,
+      "sha256": "d82a8298ecbb21b9332b7fbda0c4de63856f2d5e91b210e7955980fe61aeec53"
+    },
+    {
+      "file": "verify_small_operator_fractionfree.py",
+      "bytes": 3031,
+      "sha256": "33532588d0510832ecd562b23c594d9510152ec0211323dcd1c360ef433a2e64"
+    },
+    {
+      "file": "bridge_independent_audit.md",
+      "bytes": 3616,
+      "sha256": "7761b862a037674d1e0484044c62a87571384127da9169a73cfbcb17a0ef2895"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "all_exact_checks": "PASS",
+  "order": 16,
+  "t_degree": 263,
+  "seconds": 134.98,
+  "input_certificate_sha256": "7a105e1e95aede84b26b8896b9aa5bb61d0d744899e621b229b66776fa4786c6",
+  "finite_term_testing_used_as_proof": false,
+  "modular_reconstruction_used_as_proof": false
+}

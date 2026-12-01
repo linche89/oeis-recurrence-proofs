@@ -1,0 +1,21 @@
+PASS exact connection and dX certificate z 0 1.8918040210010076
+PASS exact connection and dX certificate z 1 4.034678922002058
+PASS exact connection and dX certificate z 2 8.439082128999871
+PASS exact connection and dX certificate r 0 11.426426051999442
+PASS exact connection and dX certificate r 1 15.114043183999456
+PASS exact connection and dX certificate r 2 20.67565184799969
+PASS all six symbolic Gauss--Manin identities
+PASS full spectral amplitude, Jacobian and X-reduction primitive 51.13
+loaded all integer numerator / scalar denominator forms 62.02
+PASS exact initial Hermite reduction 97.8
+PASS exact derivative and Hermite identity 0 97.92
+PASS exact derivative and Hermite identity 1 98.08
+PASS exact derivative and Hermite identity 2 98.3
+PASS exact derivative and Hermite identity 3 98.58
+PASS exact derivative and Hermite identity 4 98.97
+PASS exact derivative and Hermite identity 5 99.48
+PASS exact derivative and Hermite identity 6 100.16
+PASS exact derivative and Hermite identity 7 101.03
+PASS exact derivative and Hermite identity 8 102.12
+PASS final exact scalar differential operator 104.03
+ALL EXACT CHECKS PASS: component order9, t-degree151 104.06

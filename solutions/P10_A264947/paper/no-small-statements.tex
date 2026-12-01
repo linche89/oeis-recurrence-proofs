@@ -1,0 +1,64 @@
+For a nonzero operator \(P=\sum_{j=0}^r p_j(n)S^j\) put
+\[
+ D=\max_j\deg p_j,\qquad T_P(z)=\sum_{j=0}^r [n^D]p_j(n)\,z^j .
+\]
+For integer coefficients write \(H(P)=\max_{j,k}|[n^k]p_j|\).
+
+\begin{theorem}[No small recurrence for the counting sequence]\label{thm:exclusion}
+No nonzero recurrence over \(\Q[n]\) valid for \(a(n)\) for all sufficiently large \(n\)
+has order and degree both at most \(50\). There is also none of order
+at most \(405\) and degree at most \(4\).
+For every nonzero integer recurrence for \(a(n)\), even one valid only
+for all sufficiently large \(n\), \(z-81\) divides \(T_P(z)\) in
+\(\Z[z]\). In particular \(H(P)\ge81\), for every order \(r\).
+\end{theorem}
+
+\begin{theorem}[A smaller scalar order for the counting sequence]\label{thm:periodorder}
+On a common admissible torus the type-\(31\) and type-\(211\) periods admit integer-polynomial
+recurrences of orders at most \(20,23\), with respective degree bounds
+\(249,131\). The counting sequence \(a(n)\) satisfies a nonzero integer
+polynomial recurrence of order at most \(54\) at every \(n\ge1\).
+In particular its first \(55\) shifts are linearly dependent over \(\Q(n)\).
+\end{theorem}
+
+There is a second question in which the initial values of the components
+are allowed to vary. A \emph{universal common operator} is a common left
+multiple of the five \(L_\sigma\) in \(\Q(n)[S]\), with \(Sf(n)=f(n+1)S\).
+It acts on the sum of arbitrary solutions of the five input recurrences.
+For a polynomial common multiple this implication holds at every positive
+integer: right pseudo-division clears only shifted input heads, which are
+nonzero there. On one admissible torus all five actual components have
+infinite support. The four blocks \(4,31,22,211\) are individually
+indispensable for representing the full count by the listed solution
+spaces, while \(L_{211}\) already contains the geometric mode.
+The degree asserted below for the least common left multiple refers to the polynomial
+representative obtained by clearing denominators and dividing out the
+gcd of all coefficient polynomials, including integer content. We fix the
+remaining sign by making the leading coefficient of the last shift positive.
+
+\begin{theorem}[Universal order, degree and height]\label{thm:universal}
+The monic least common left multiple \(L_*\) has order \(406\) and is unique
+in \(\Q(n)[S]\). The degree of its primitive polynomial representative
+lies between \(7684\) and \(8420\), inclusive. Every nonzero integer
+common left multiple \(P\) of order \(r\) satisfies
+\[
+ H(P)>\max\left\{\frac{2^{1037}}{\sqrt{r+1}},\,2^{1033}\right\}.
+\]
+The monic minimal annihilator of the particular counting sequence, taken
+up to eventual equality, is a proper right divisor of \(L_*\).
+\end{theorem}
+
+\begin{proposition}[Order--degree bounds for common operators]\label{prop:degreecurve}
+Let \(\delta_0(E,k),\ldots,\delta_k(E,k)\) be the row degrees of a reduced
+polynomial basis of the common-operator module over \(E[n]\) with order
+at most \(406+k\). For \(p=134217689\) and \(0\le k\le405\),
+\[
+ \sum_i\delta_i(\mathbb F_p,k)=7684+33k
+ \ \le\ \sum_i\delta_i(\Q,k).
+\]
+For every \(k\ge0\) one has \(\sum_i\delta_i(\Q,k)\ge7684+32k\).
+\end{proposition}
+
+Sections~\ref{sec:periodorder} and~\ref{sec:nosmall} prove these bounds. Appendix~\ref{sec:global}
+gives an additional finite formula for a single scalar recurrence, valid at
+every positive integer.
